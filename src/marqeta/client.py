@@ -3,9 +3,15 @@ from __future__ import annotations
 import typing
 
 from clientele import api as clientele_api
-from src import config, schemas
+from src.marqeta import config, schemas
 
 client = clientele_api.APIClient(config=config.Config())
+
+# Sentinel status code used to represent the OpenAPI "default" response in a
+# response_map. clientele requires response_map keys to be valid HTTP status
+# codes (100-599) and matches on exact status code, so we use an otherwise
+# unused code here as a stand-in for the catch-all default response.
+default = 599
 
 
 @client.get("/acceptedcountries")
@@ -439,7 +445,7 @@ def get_disputes_by_account(
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
     ledger_entry_tokens: typing.Optional[list[str]] = None,
-    statuses: typing.Optional[list["DisputeStatus"]] = None,
+    statuses: typing.Optional[list[schemas.DisputeStatus]] = None,
 ) -> schemas.DisputeResponsePage | schemas.Error:
     """List account disputes
 
@@ -520,7 +526,7 @@ def get_account_documents(
 def get_document_by_account_and_type(
     result: schemas.AccountDocumentResponse | schemas.Error,
     account_token: str,
-    document_type: "AccountAndDocumentAssetType",
+    document_type: schemas.AccountAndDocumentAssetType,
 ) -> schemas.AccountDocumentResponse | schemas.Error:
     """Retrieve document
 
@@ -536,7 +542,7 @@ def get_document_by_account_and_type(
 def get_document_history_by_account_and_type(
     result: schemas.AccountDocumentsPage | schemas.Error,
     account_token: str,
-    document_type: "AccountAndDocumentAssetType",
+    document_type: schemas.AccountAndDocumentAssetType,
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
@@ -707,7 +713,7 @@ def list_payments(
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
-    statuses: typing.Optional[list["PaymentStatus"]] = None,
+    statuses: typing.Optional[list[schemas.PaymentStatus]] = None,
 ) -> schemas.Error | schemas.PaymentsPage:
     """List account payments
 
@@ -791,8 +797,8 @@ def transition_payment(
 def retrieve_payment_schedules(
     result: schemas.Error | schemas.PaymentSchedulePage,
     account_token: str,
-    statuses: typing.Optional[list["PaymentScheduleStatus"]] = None,
-    frequency: typing.Optional[list["PaymentScheduleFrequency"]] = None,
+    statuses: typing.Optional[list[schemas.PaymentScheduleStatus]] = None,
+    frequency: typing.Optional[list[schemas.PaymentScheduleFrequency]] = None,
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
@@ -926,7 +932,7 @@ def list_refunds(
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
-    statuses: typing.Optional[list["RefundStatus"]] = None,
+    statuses: typing.Optional[list[schemas.RefundStatus]] = None,
 ) -> schemas.Error | schemas.RefundsPage:
     """List account refunds
 
@@ -1158,18 +1164,14 @@ def list_statement_journal_entries(
 
 @client.get(
     "/accounts/{account_token}/statements/{statement_summary_token}/ledgerentries",
-    response_map={
-        200: schemas.ListStatementLedgerEntries200Response,
-        default: schemas.Error,
-    },
 )
 def list_statement_ledger_entries(
-    result: schemas.Error | schemas.ListStatementLedgerEntries200Response,
+    result: schemas.ListStatementLedgerEntries200Response,
     account_token: str,
     statement_summary_token: str,
     expand: typing.Optional[list[str]] = None,
     sort_by: typing.Optional[str] = None,
-) -> schemas.Error | schemas.ListStatementLedgerEntries200Response:
+) -> schemas.ListStatementLedgerEntries200Response:
     """List account statement ledger entries
 
         [IMPORTANT]
@@ -1645,7 +1647,7 @@ def list_bundles(
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
-    status: typing.Optional[list["BundleResourceStatus"]] = None,
+    status: typing.Optional[list[schemas.BundleResourceStatus]] = None,
 ) -> schemas.BundleResponsePage | schemas.Error:
     """List bundles
 
@@ -1676,7 +1678,7 @@ def create_bundle(
 def retrieve_bundle(
     result: schemas.BundleResponse | schemas.Error,
     token: str,
-    expand_objects: typing.Optional[list["PolicyType"]] = None,
+    expand_objects: typing.Optional[list[schemas.PolicyType]] = None,
 ) -> schemas.BundleResponse | schemas.Error:
     """Retrieve bundle
 
@@ -1728,7 +1730,7 @@ def list_related_bundles(
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
-    status: typing.Optional[list["BundleResourceStatus"]] = None,
+    status: typing.Optional[list[schemas.BundleResourceStatus]] = None,
 ) -> schemas.BundleResponsePage | schemas.Error:
     """List related bundles
 
@@ -3739,7 +3741,7 @@ def list_payment_sources(
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
-    statuses: typing.Optional[list["PaymentSourceStatusEnum"]] = None,
+    statuses: typing.Optional[list[schemas.PaymentSourceStatusEnum]] = None,
 ) -> schemas.Error | schemas.PaymentSourcePage:
     """List payment sources
 
@@ -4366,7 +4368,7 @@ def clone_reward_policy(
 )
 def list_products(
     result: schemas.Error | schemas.ProductsPage,
-    status: typing.Optional[list["ResourceStatus"]] = None,
+    status: typing.Optional[list[schemas.ResourceStatus]] = None,
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,
@@ -4414,7 +4416,7 @@ def retrieve_product(
 def lineage_products(
     result: schemas.Error | schemas.ProductsPage,
     token: str,
-    status: typing.Optional[list["ResourceStatus"]] = None,
+    status: typing.Optional[list[schemas.ResourceStatus]] = None,
     count: typing.Optional[int] = None,
     start_index: typing.Optional[int] = None,
     sort_by: typing.Optional[str] = None,

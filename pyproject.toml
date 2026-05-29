@@ -14,6 +14,17 @@ dev = [
     "pytest-cov>=7.1.0",
 ]
 
+[tool.pytest.ini_options]
+# tests_v3/ holds the ported tests that target the new src/marqeta client.
+# The repo root is added to sys.path so `from src.marqeta import ...` resolves.
+testpaths = ["tests_v3"]
+pythonpath = ["."]
+filterwarnings = [
+    # The generated schemas declare a couple of fields ("validate") that shadow
+    # pydantic BaseModel attributes. These are harmless for the tests.
+    "ignore::UserWarning",
+]
+
 [build-system]
 requires = ["uv_build>=0.11.6,<0.12.0"]
 build-backend = "uv_build"
