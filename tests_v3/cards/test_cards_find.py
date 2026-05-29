@@ -5,8 +5,8 @@ Tests the ``get_cards_token`` endpoint.
 
 import pytest
 
-from tests_v3.conftest import APIError
 from tests_v3.cards.helpers import card_body
+from tests_v3.conftest import APIError
 
 
 def test_card_find_success(api, client):
@@ -17,9 +17,7 @@ def test_card_find_success(api, client):
         card_body(token="card1", user_token="u1", card_product_token="cp1"),
         status_code=201,
     )
-    card = client.post_cards(
-        data={"card_product_token": "cp1", "user_token": "u1"}
-    )
+    card = client.post_cards(data={"card_product_token": "cp1", "user_token": "u1"})
 
     api.queue(
         f"/cards/{card.token}",

@@ -4,7 +4,6 @@ Tests the ``post_businesses`` endpoint, which returns a
 ``BusinessCardHolderResponse``.
 """
 
-
 BUSINESS_EXPECTED_ATTRIBUTES = [
     "token",
     "active",

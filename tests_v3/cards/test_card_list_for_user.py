@@ -10,7 +10,9 @@ def test_user_one_card(api, client):
     """Tests list when user has one card."""
 
     user_token = "u1"
-    api.queue("/cards", card_body(token="card1", user_token=user_token), status_code=201)
+    api.queue(
+        "/cards", card_body(token="card1", user_token=user_token), status_code=201
+    )
     card = client.post_cards(
         data={"card_product_token": "cp1", "user_token": user_token}
     )
@@ -31,11 +33,15 @@ def test_user_two_cards(api, client):
 
     user_token = "u1"
 
-    api.queue("/cards", card_body(token="card1", user_token=user_token), status_code=201)
+    api.queue(
+        "/cards", card_body(token="card1", user_token=user_token), status_code=201
+    )
     card_one = client.post_cards(
         data={"card_product_token": "cp1", "user_token": user_token}
     )
-    api.queue("/cards", card_body(token="card2", user_token=user_token), status_code=201)
+    api.queue(
+        "/cards", card_body(token="card2", user_token=user_token), status_code=201
+    )
     card_two = client.post_cards(
         data={"card_product_token": "cp1", "user_token": user_token}
     )

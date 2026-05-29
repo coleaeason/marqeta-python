@@ -8,7 +8,6 @@ import re
 from tests_v3.cards.helpers import card_body
 from tests_v3.helpers import verify_card_response
 
-
 CARD_REQUEST = {
     "card_product_token": "card_product_token",
     "user_token": "user_token",
@@ -43,7 +42,9 @@ def test_create_show_cvv_true(api, client):
     card = client.post_cards(data=CARD_REQUEST, show_cvv_number=True)
 
     verify_card_response(card, CARD_REQUEST)
-    assert re.search(r"\d{3}", card.cvv_number), "CVV number did not match expected format"
+    assert re.search(r"\d{3}", card.cvv_number), (
+        "CVV number did not match expected format"
+    )
 
 
 def test_create_show_cvv_false(api, client):

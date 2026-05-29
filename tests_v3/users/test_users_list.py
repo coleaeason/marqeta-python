@@ -9,15 +9,12 @@ type). The listing responses are mocked here: we assert the same
 count/limit/ordering expectations against the data the API returns.
 """
 
-
 CARD_HOLDER_LIST_ITEM_ATTRIBUTES = ["token", "active"]
 
 
 def verify_list_user(user):
     for attribute in CARD_HOLDER_LIST_ITEM_ATTRIBUTES:
-        assert getattr(user, attribute, None) is not None, (
-            f"{attribute} is not defined"
-        )
+        assert getattr(user, attribute, None) is not None, f"{attribute} is not defined"
 
 
 def list_body(users, *, is_more=False, start_index=0):
@@ -60,9 +57,7 @@ def test_users_list_count(api, client):
 
     result = client.get_users(count=limit)
 
-    assert len(result.data) == limit, (
-        "List did not return the expected number of users"
-    )
+    assert len(result.data) == limit, "List did not return the expected number of users"
 
     for user in result.data:
         verify_list_user(user)

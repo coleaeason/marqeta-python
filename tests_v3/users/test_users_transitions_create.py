@@ -3,7 +3,6 @@
 Tests the ``post_usertransitions`` endpoint.
 """
 
-
 USER_TRANSITION_ATTRIBUTES = [
     "token",
     "status",

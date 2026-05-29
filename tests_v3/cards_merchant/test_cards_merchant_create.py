@@ -10,8 +10,8 @@ response into the generated ``CardResponse`` model.
 import pytest
 
 from src.marqeta import schemas
-from tests_v3.conftest import APIError
 from tests_v3.cards.helpers import card_body
+from tests_v3.conftest import APIError
 from tests_v3.helpers import verify_card_response
 
 
@@ -44,8 +44,6 @@ def test_merchant_card_create_success(api, client):
         status_code=201,
     )
 
-    merchant_card = create_for_merchant(
-        client, "merchant_token", merchant_card_options
-    )
+    merchant_card = create_for_merchant(client, "merchant_token", merchant_card_options)
 
     verify_card_response(merchant_card, merchant_card_options)

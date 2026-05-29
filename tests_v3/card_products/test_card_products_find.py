@@ -5,8 +5,8 @@ Tests the ``get_cardproducts_token`` endpoint.
 
 import pytest
 
-from tests_v3.conftest import APIError
 from tests_v3.card_products.test_card_products_create import card_product_body
+from tests_v3.conftest import APIError
 
 
 def test_card_products_find_success(api, client):

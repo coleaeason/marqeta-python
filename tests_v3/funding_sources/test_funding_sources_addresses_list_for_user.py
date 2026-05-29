@@ -68,9 +68,7 @@ def test_addresses_list_for_user_zero(api, client):
     """Tests when no funding source addresses should be returned."""
 
     user_token = "u1"
-    api.queue_error(
-        f"/fundingsources/addresses/user/{user_token}", status_code=404
-    )
+    api.queue_error(f"/fundingsources/addresses/user/{user_token}", status_code=404)
 
     with pytest.raises(APIError):
         client.get_fundingsources_addresses_user_usertoken(user_token=user_token)

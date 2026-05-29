@@ -17,10 +17,10 @@ import json
 import typing
 
 import pytest
-
 from clientele.api import exceptions as api_exceptions
 from clientele.http import response as http_response
 from clientele.http.fake_backend import FakeHTTPBackend
+
 from src.marqeta import client as marqeta_client
 
 # The exception the new client raises for non-2xx responses. The deprecated

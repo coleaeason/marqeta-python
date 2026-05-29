@@ -5,8 +5,8 @@ Tests the ``get_cards_barcode_barcode`` endpoint.
 
 import pytest
 
-from tests_v3.conftest import APIError
 from tests_v3.cards.helpers import card_body
+from tests_v3.conftest import APIError
 
 
 def test_find_by_barcode_positive(api, client):

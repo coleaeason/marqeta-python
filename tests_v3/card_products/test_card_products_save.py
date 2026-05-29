@@ -5,8 +5,8 @@ Tests the ``put_cardproducts_token`` endpoint.
 
 import pytest
 
-from tests_v3.conftest import APIError
 from tests_v3.card_products.test_card_products_create import card_product_body
+from tests_v3.conftest import APIError
 
 
 def test_card_products_save_name(api, client):
@@ -22,10 +22,14 @@ def test_card_products_save_name(api, client):
     update_options = {"name": "Updated card product name"}
     api.queue(
         f"/cardproducts/{card_product.token}",
-        card_product_body("Updated card product name", "2019-02-01", token=card_product.token),
+        card_product_body(
+            "Updated card product name", "2019-02-01", token=card_product.token
+        ),
     )
 
-    updated = client.put_cardproducts_token(token=card_product.token, data=update_options)
+    updated = client.put_cardproducts_token(
+        token=card_product.token, data=update_options
+    )
 
     assert updated.name == update_options["name"]
 

@@ -5,7 +5,6 @@ Tests for creating users via the new client's ``post_users`` endpoint.
 
 from tests_v3.helpers import verify_user
 
-
 DEFAULTS = {
     "active": True,
     "uses_parent_account": False,

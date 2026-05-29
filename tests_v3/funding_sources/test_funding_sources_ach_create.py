@@ -8,7 +8,6 @@ import pytest
 from tests_v3.conftest import APIError
 from tests_v3.funding_sources.helpers import ach_body, verify_ach_response
 
-
 ACH_MODEL = {
     "account_number": "12345678901234567",
     "routing_number": "121042882",

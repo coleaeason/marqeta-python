@@ -4,7 +4,6 @@ Tests the ``post_cardtransitions`` endpoint, which returns a
 ``CardTransitionResponse``.
 """
 
-
 CARD_TRANSITION_EXPECTED_ATTRIBUTES = [
     "token",
     "card_token",

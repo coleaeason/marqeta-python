@@ -16,7 +16,9 @@ def test_program_create(api, client):
     """Creates a program funding source."""
 
     request = {"name": "qe_program"}
-    api.queue("/fundingsources/program", program_body(name="qe_program"), status_code=201)
+    api.queue(
+        "/fundingsources/program", program_body(name="qe_program"), status_code=201
+    )
 
     program = client.post_fundingsources_program(data=request)
 

@@ -4,7 +4,6 @@ Tests the ``post_cardproducts`` endpoint, which returns a
 ``CardProductResponse``.
 """
 
-
 CARD_PRODUCT_EXPECTED_ATTRIBUTES = ["token", "name", "start_date", "created_time"]
 
 DEFAULT_TRANSACTION_CONTROLS = {

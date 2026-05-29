@@ -9,33 +9,33 @@ import pydantic
 
 
 class ACHListResponse(pydantic.BaseModel):
-    count: int
-    data: list["BaseAchResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BaseAchResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ATCInformationModel(pydantic.BaseModel):
-    atc_discrepancy_indicator: str
-    atc_discrepancy_value: float
-    atc_value: float
+    atc_discrepancy_indicator: typing.Optional[str] = None
+    atc_discrepancy_value: typing.Optional[float] = None
+    atc_value: typing.Optional[float] = None
 
 
 class AcceptedCountriesListResponse(pydantic.BaseModel):
-    count: int
-    data: list["AcceptedCountriesModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AcceptedCountriesModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountAdjustmentPage(pydantic.BaseModel):
-    count: int
-    data: list["AccountAdjustmentResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountAdjustmentResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountAdjustmentReq(pydantic.BaseModel):
@@ -51,22 +51,22 @@ class AccountAdjustmentReq(pydantic.BaseModel):
 
 
 class AccountAdjustmentResponse(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     adjustment_detail_object: typing.Optional[dict[str, typing.Any]] = None
-    amount: float
+    amount: typing.Optional[float] = None
     created_time: typing.Optional[str] = None
-    currency_code: "CurrencyCode"
-    description: str
+    currency_code: typing.Optional['CurrencyCode'] = None
+    description: typing.Optional[str] = None
     detail_token: typing.Optional[str] = None
     external_adjustment_id: typing.Optional[str] = None
     note: typing.Optional[str] = None
     original_ledger_entry_token: typing.Optional[str] = None
-    reason: str
+    reason: typing.Optional[str] = None
     related_detail_object: typing.Optional[dict[str, typing.Any]] = None
     related_detail_token: typing.Optional[str] = None
-    source_account_type: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    source_account_type: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -88,16 +88,16 @@ class AccountAprType(str, enum.Enum):
 
 
 class AccountBillingCycleResponse(pydantic.BaseModel):
-    account_token: str
-    created_time: str
-    current_end_time: str
-    current_payment_due_date: str
-    current_start_time: str
-    next_end_time: str
-    next_payment_due_date: str
-    next_start_time: str
-    short_code: str
-    updated_time: str
+    account_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    current_end_time: typing.Optional[str] = None
+    current_payment_due_date: typing.Optional[str] = None
+    current_start_time: typing.Optional[str] = None
+    next_end_time: typing.Optional[str] = None
+    next_payment_due_date: typing.Optional[str] = None
+    next_start_time: typing.Optional[str] = None
+    short_code: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class AccountBundleTransitionReq(pydantic.BaseModel):
@@ -106,28 +106,28 @@ class AccountBundleTransitionReq(pydantic.BaseModel):
 
 
 class AccountBundleTransitionResponse(pydantic.BaseModel):
-    account_token: str
-    new_bundle_token: str
-    original_bundle_token: str
-    token: str
-    transition_state: str
-    updated_time: str
+    account_token: typing.Optional[str] = None
+    new_bundle_token: typing.Optional[str] = None
+    original_bundle_token: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    transition_state: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class AccountBundleTransitionsPage(pydantic.BaseModel):
-    count: int
-    data: list["AccountBundleTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountBundleTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountCardsPage(pydantic.BaseModel):
-    count: int
-    data: list["CardResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountConfigMinPayment(pydantic.BaseModel):
@@ -144,14 +144,14 @@ class AccountConfigPaymentHolds(pydantic.BaseModel):
 
 
 class AccountConfigResponse(pydantic.BaseModel):
-    billing_cycle_day: int
-    card_level: str
-    e_disclosure_active: bool
+    billing_cycle_day: typing.Optional[int] = None
+    card_level: typing.Optional[str] = None
+    e_disclosure_active: typing.Optional[bool] = None
     fees: typing.Optional[list["ConfigFeeScheduleResponse"]] = None
     min_payment: typing.Optional["AccountConfigMinPayment"] = None
     payment_due_day: typing.Optional[int] = None
     payment_due_interval: typing.Optional[int] = None
-    payment_holds: "AccountConfigPaymentHolds"
+    payment_holds: typing.Optional['AccountConfigPaymentHolds'] = None
     rewards: typing.Optional[list["AccountReward"]] = None
 
 
@@ -172,56 +172,56 @@ class AccountCreditBalanceRefundReq(pydantic.BaseModel):
 
 
 class AccountCreditBalanceRefundResponse(pydantic.BaseModel):
-    account_token: str
-    amount: float
-    created_time: str
-    description: str
-    method: "RefundMethod"
-    status: "PaymentStatus"
-    token: str
-    updated_time: str
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    method: typing.Optional['RefundMethod'] = None
+    status: typing.Optional['PaymentStatus'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class AccountDocumentResponse(pydantic.BaseModel):
-    accepted_at: str
-    asset_token: str
-    asset_urls: "PolicyDocumentAssetURLs"
-    effective_from: str
+    accepted_at: typing.Optional[str] = None
+    asset_token: typing.Optional[str] = None
+    asset_urls: typing.Optional['PolicyDocumentAssetURLs'] = None
+    effective_from: typing.Optional[str] = None
 
 
 class AccountDocumentsPage(pydantic.BaseModel):
-    count: int
-    data: list["AccountDocumentResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountDocumentResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountDocumentsResponse(pydantic.BaseModel):
-    account_statement: "AccountDocumentResponse"
-    benefits_disclosure: "AccountDocumentResponse"
-    card_member_agreement: "AccountDocumentResponse"
-    e_disclosure: "AccountDocumentResponse"
-    privacy_policy: "AccountDocumentResponse"
-    rewards_disclosure: "AccountDocumentResponse"
-    summary_of_credit_terms: "AccountDocumentResponse"
-    terms_schedule: "AccountDocumentResponse"
+    account_statement: typing.Optional['AccountDocumentResponse'] = None
+    benefits_disclosure: typing.Optional['AccountDocumentResponse'] = None
+    card_member_agreement: typing.Optional['AccountDocumentResponse'] = None
+    e_disclosure: typing.Optional['AccountDocumentResponse'] = None
+    privacy_policy: typing.Optional['AccountDocumentResponse'] = None
+    rewards_disclosure: typing.Optional['AccountDocumentResponse'] = None
+    summary_of_credit_terms: typing.Optional['AccountDocumentResponse'] = None
+    terms_schedule: typing.Optional['AccountDocumentResponse'] = None
 
 
 class AccountFee(pydantic.BaseModel):
-    method: "Method"
-    type_: "FeeType" = pydantic.Field(alias="type")
+    method: typing.Optional['Method'] = None
+    type_: typing.Optional['FeeType'] = pydantic.Field(default=None, alias='type')
     value: typing.Optional[float] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AccountFeePage(pydantic.BaseModel):
-    count: int
-    data: list["AccountFeeResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountFeeResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountFeeReq(pydantic.BaseModel):
@@ -236,30 +236,30 @@ class AccountFeeReq(pydantic.BaseModel):
 
 
 class AccountFeeResponse(pydantic.BaseModel):
-    account_token: str
-    amount: float
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
     applied_to_amount: typing.Optional[float] = None
-    channel: str
+    channel: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
-    currency_code: "CurrencyCode"
-    description: str
-    journal_tokens: list[str]
-    method: str
-    status: str
-    subtype: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
-    value: float
+    currency_code: typing.Optional['CurrencyCode'] = None
+    description: typing.Optional[str] = None
+    journal_tokens: typing.Optional[list[str]] = None
+    method: typing.Optional[str] = None
+    status: typing.Optional[str] = None
+    subtype: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
+    value: typing.Optional[float] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AccountHolderGroupListResponse(pydantic.BaseModel):
-    count: int
-    data: list["AccountHolderGroupResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountHolderGroupResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountProductFeeType(str, enum.Enum):
@@ -277,11 +277,11 @@ class AccountResponse(pydantic.BaseModel):
     bundle_token: typing.Optional[str] = None
     business_substatuses: typing.Optional[list[str]] = None
     business_token: typing.Optional[str] = None
-    config: "AccountConfigResponse"
-    created_time: str
+    config: typing.Optional['AccountConfigResponse'] = None
+    created_time: typing.Optional[str] = None
     credit_limit: typing.Optional[float] = None
     credit_product_token: typing.Optional[str] = None
-    currency_code: "CurrencyCode"
+    currency_code: typing.Optional['CurrencyCode'] = None
     current_balance: typing.Optional[float] = None
     description: typing.Optional[str] = None
     external_offer_id: typing.Optional[str] = None
@@ -291,11 +291,11 @@ class AccountResponse(pydantic.BaseModel):
     remaining_min_payment_due: typing.Optional[float] = None
     remaining_statement_balance: typing.Optional[float] = None
     secured_account_token: typing.Optional[str] = None
-    status: "AccountStatusEnum"
+    status: typing.Optional['AccountStatusEnum'] = None
     substatuses: typing.Optional[list[str]] = None
-    token: str
-    type_: "AccountType" = pydantic.Field(alias="type")
-    updated_time: str
+    token: typing.Optional[str] = None
+    type_: typing.Optional['AccountType'] = pydantic.Field(default=None, alias='type')
+    updated_time: typing.Optional[str] = None
     usages: typing.Optional[list["AccountUsageResponse"]] = None
     user_substatuses: typing.Optional[list[str]] = None
     user_token: typing.Optional[str] = None
@@ -304,19 +304,19 @@ class AccountResponse(pydantic.BaseModel):
 
 
 class AccountReward(pydantic.BaseModel):
-    method: "Method"
-    type_: "RewardType" = pydantic.Field(alias="type")
+    method: typing.Optional['Method'] = None
+    type_: typing.Optional['RewardType'] = pydantic.Field(default=None, alias='type')
     value: typing.Optional[float] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AccountSignupBonusProgressResponse(pydantic.BaseModel):
-    accrual_start_time: str
-    maturity_time: str
+    accrual_start_time: typing.Optional[str] = None
+    maturity_time: typing.Optional[str] = None
     retrieval_time: typing.Optional[str] = None
-    target_spend: float
-    total_spend: float
+    target_spend: typing.Optional[float] = None
+    total_spend: typing.Optional[float] = None
 
 
 class AccountStatusEnum(str, enum.Enum):
@@ -328,22 +328,22 @@ class AccountStatusEnum(str, enum.Enum):
 
 
 class AccountTransactionPageResponse(pydantic.BaseModel):
-    count: int
-    data: list["AccountTransactionResponse"]
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountTransactionResponse']] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountTransactionResponse(pydantic.BaseModel):
-    account_token: str
-    amount: float
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
     card_token: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
     impact_time: typing.Optional[str] = None
     merchant: typing.Optional[dict[str, typing.Any]] = None
-    status: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
     user_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
@@ -355,19 +355,19 @@ class AccountTransitionReq(pydantic.BaseModel):
 
 
 class AccountTransitionResponse(pydantic.BaseModel):
-    account_token: str
-    created_time: str
-    original_status: "AccountStatusEnum"
-    status: "AccountStatusEnum"
-    token: str
+    account_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    original_status: typing.Optional['AccountStatusEnum'] = None
+    status: typing.Optional['AccountStatusEnum'] = None
+    token: typing.Optional[str] = None
 
 
 class AccountTransitionsPage(pydantic.BaseModel):
-    count: int
-    data: list["AccountTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AccountType(str, enum.Enum):
@@ -385,9 +385,9 @@ class AccountUpdateReq(pydantic.BaseModel):
 
 
 class AccountUsageResponse(pydantic.BaseModel):
-    aprs: list["AprScheduleResponse"]
+    aprs: typing.Optional[list['AprScheduleResponse']] = None
     fees: typing.Optional[list["AccountFee"]] = None
-    type_: "BalanceType" = pydantic.Field(alias="type")
+    type_: typing.Optional['BalanceType'] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -400,26 +400,26 @@ class AccountUsageUpdateReq(pydantic.BaseModel):
 
 
 class AccountUserResponse(pydantic.BaseModel):
-    address1: str
-    address2: str
-    city: str
-    country: str
-    credit_accounts: list[dict[str, typing.Any]]
-    email: str
-    first_name: str
-    last_name: str
-    phone: str
-    state: str
-    token: str
-    zip: str
+    address1: typing.Optional[str] = None
+    address2: typing.Optional[str] = None
+    city: typing.Optional[str] = None
+    country: typing.Optional[str] = None
+    credit_accounts: typing.Optional[list[dict[str, typing.Any]]] = None
+    email: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
+    phone: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class AccountsPage(pydantic.BaseModel):
-    count: int
-    data: list["AccountResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AccountResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AddressRequestModel(pydantic.BaseModel):
@@ -433,35 +433,35 @@ class AddressRequestModel(pydantic.BaseModel):
 
 
 class AddressResponseModel(pydantic.BaseModel):
-    address1: str
-    address2: str
-    city: str
-    country: str
-    postal_code: str
-    state: str
-    zip: str
+    address1: typing.Optional[str] = None
+    address2: typing.Optional[str] = None
+    city: typing.Optional[str] = None
+    country: typing.Optional[str] = None
+    postal_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class AndroidPushTokenRequestAddress(pydantic.BaseModel):
-    address1: str
-    address2: str
-    city: str
-    country: str
-    name: str
-    phone: str
-    postal_code: str
-    state: str
-    zip: str
+    address1: typing.Optional[str] = None
+    address2: typing.Optional[str] = None
+    city: typing.Optional[str] = None
+    country: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    phone: typing.Optional[str] = None
+    postal_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class Application(pydantic.BaseModel):
-    access_code: str
-    assets_url: str
-    client_api_base_url: str
-    environment: str
-    program: str
-    program_short_code: str
-    token: str
+    access_code: typing.Optional[str] = None
+    assets_url: typing.Optional[str] = None
+    client_api_base_url: typing.Optional[str] = None
+    environment: typing.Optional[str] = None
+    program: typing.Optional[str] = None
+    program_short_code: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class AprScheduleEntryResponse(pydantic.BaseModel):
@@ -469,7 +469,7 @@ class AprScheduleEntryResponse(pydantic.BaseModel):
     effective_date: typing.Optional[str] = None
     margin: typing.Optional[float] = None
     type_: typing.Optional[str] = pydantic.Field(default=None, alias="type")
-    value: float
+    value: typing.Optional[float] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -487,8 +487,8 @@ class AprScheduleEntryUpdateReq(pydantic.BaseModel):
 class AprScheduleResponse(pydantic.BaseModel):
     active: typing.Optional[bool] = None
     created_date: typing.Optional[str] = None
-    schedule: list["AprScheduleEntryResponse"]
-    type_: "AccountAprType" = pydantic.Field(alias="type")
+    schedule: typing.Optional[list['AprScheduleEntryResponse']] = None
+    type_: typing.Optional['AccountAprType'] = pydantic.Field(default=None, alias='type')
     updated_date: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
@@ -502,23 +502,23 @@ class AprScheduleUpdateReq(pydantic.BaseModel):
 
 
 class Association(pydantic.BaseModel):
-    card_group_token: str
+    card_group_token: typing.Optional[str] = None
 
 
 class AuthControlExemptMidsListResponse(pydantic.BaseModel):
-    count: int
-    data: list["AuthControlExemptMidsResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AuthControlExemptMidsResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AuthControlListResponse(pydantic.BaseModel):
-    count: int
-    data: list["AuthControlResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AuthControlResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class AuthControls(pydantic.BaseModel):
@@ -527,23 +527,23 @@ class AuthControls(pydantic.BaseModel):
 
 
 class Authentication(pydantic.BaseModel):
-    email_verified: bool
-    email_verified_time: str
-    last_password_update_channel: str
-    last_password_update_time: str
+    email_verified: typing.Optional[bool] = None
+    email_verified_time: typing.Optional[str] = None
+    last_password_update_channel: typing.Optional[str] = None
+    last_password_update_time: typing.Optional[str] = None
 
 
 class AutoReloadListResponse(pydantic.BaseModel):
-    count: int
-    data: list["AutoReloadResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['AutoReloadResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BadRequestError(pydantic.BaseModel):
-    error_code: str
-    error_message: str
+    error_code: typing.Optional[str] = None
+    error_message: typing.Optional[str] = None
 
 
 class BalanceType(str, enum.Enum):
@@ -551,32 +551,32 @@ class BalanceType(str, enum.Enum):
 
 
 class BankTransferListResponse(pydantic.BaseModel):
-    count: int
-    data: list["BankTransferResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BankTransferResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BankTransferTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["BankTransferTransitionResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BankTransferTransitionResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BillPayResponse(pydantic.BaseModel):
-    amount: str
-    biller_token: str
-    created_time: str
-    delivery_date: str
-    last_modified_time: str
-    payment_token: str
-    payment_type: str
-    processing_date: str
-    status: str
-    user_token: str
+    amount: typing.Optional[str] = None
+    biller_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    delivery_date: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    payment_token: typing.Optional[str] = None
+    payment_type: typing.Optional[str] = None
+    processing_date: typing.Optional[str] = None
+    status: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class BillingAddress(pydantic.BaseModel):
@@ -611,11 +611,11 @@ class BinPrefixRequest(pydantic.BaseModel):
 
 
 class BulkCardOrderListResponse(pydantic.BaseModel):
-    count: int
-    data: list["BulkIssuanceResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BulkIssuanceResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BundleCreateReq(pydantic.BaseModel):
@@ -642,32 +642,32 @@ class BundleResourceStatus(str, enum.Enum):
 
 
 class BundleResponse(pydantic.BaseModel):
-    apr_policy_detail: "PolicyAprResponse"
-    apr_policy_token: str
-    created_time: str
-    credit_product_policy_detail: "PolicyProductResponse"
-    credit_product_policy_token: str
-    description: str
-    document_policy_detail: "PolicyDocumentResponse"
-    document_policy_token: str
-    fee_policy_detail: "PolicyFeeResponse"
-    fee_policy_token: str
-    name: str
-    offer_policy_detail: "PolicyOfferResponse"
-    offer_policy_token: str
-    reward_policy_detail: "PolicyRewardResponse"
-    reward_policy_token: str
-    status: "BundleResourceStatus"
-    token: str
-    updated_time: str
+    apr_policy_detail: typing.Optional['PolicyAprResponse'] = None
+    apr_policy_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    credit_product_policy_detail: typing.Optional['PolicyProductResponse'] = None
+    credit_product_policy_token: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    document_policy_detail: typing.Optional['PolicyDocumentResponse'] = None
+    document_policy_token: typing.Optional[str] = None
+    fee_policy_detail: typing.Optional['PolicyFeeResponse'] = None
+    fee_policy_token: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    offer_policy_detail: typing.Optional['PolicyOfferResponse'] = None
+    offer_policy_token: typing.Optional[str] = None
+    reward_policy_detail: typing.Optional['PolicyRewardResponse'] = None
+    reward_policy_token: typing.Optional[str] = None
+    status: typing.Optional['BundleResourceStatus'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class BundleResponsePage(pydantic.BaseModel):
-    count: int
-    data: list["BundleResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BundleResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BundleTransitionReq(pydantic.BaseModel):
@@ -675,11 +675,11 @@ class BundleTransitionReq(pydantic.BaseModel):
 
 
 class BundleTransitionResponse(pydantic.BaseModel):
-    bundle_token: str
-    created_time: str
-    original_status: "BundleResourceStatus"
-    status: "BundleResourceStatus"
-    token: str
+    bundle_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    original_status: typing.Optional['BundleResourceStatus'] = None
+    status: typing.Optional['BundleResourceStatus'] = None
+    token: typing.Optional[str] = None
 
 
 class BundleUpdateReq(pydantic.BaseModel):
@@ -694,19 +694,19 @@ class BundleUpdateReq(pydantic.BaseModel):
 
 
 class BusinessCardHolderListResponse(pydantic.BaseModel):
-    count: int
-    data: list["BusinessCardHolderResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BusinessCardHolderResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BusinessTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["BusinessTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['BusinessTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class BusinessTransitionRequest(pydantic.BaseModel):
@@ -725,28 +725,28 @@ class BusinessTransitionRequest(pydantic.BaseModel):
 
 class BusinessTransitionResponse(pydantic.BaseModel):
     business_token: typing.Optional[str] = None
-    channel: str
+    channel: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
     created_timestamp: typing.Optional[str] = None
     last_modified_time: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     reason: typing.Optional[str] = None
-    reason_code: str
-    status: str
-    token: str
+    reason_code: typing.Optional[str] = None
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class BusinessUserCardHolderListResponse(pydantic.BaseModel):
-    count: int
-    data: list["UserCardHolderResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['UserCardHolderResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CalculatedBalanceResponse(pydantic.BaseModel):
-    available_credit: float
-    current_balance: float
+    available_credit: typing.Optional[float] = None
+    current_balance: typing.Optional[float] = None
 
 
 class CardFulfillmentRequest(pydantic.BaseModel):
@@ -757,7 +757,7 @@ class CardFulfillmentRequest(pydantic.BaseModel):
 
 class CardFulfillmentResponse(pydantic.BaseModel):
     card_fulfillment_reason: typing.Optional[str] = None
-    card_personalization: "CardPersonalization"
+    card_personalization: typing.Optional['CardPersonalization'] = None
     shipping: typing.Optional["ShippingInformationResponse"] = None
 
 
@@ -765,18 +765,18 @@ class CardGroup(pydantic.BaseModel):
     card_tokens: typing.Optional[list[str]] = None
     created_time: typing.Optional[str] = None
     last_issued_card_token: typing.Optional[str] = None
-    source_card_token: str
-    token: str
+    source_card_token: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     updated_time: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
 
 
 class CardGroupPage(pydantic.BaseModel):
-    count: int
-    data: list["CardGroup"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardGroup']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CardGroupReq(pydantic.BaseModel):
@@ -784,91 +784,91 @@ class CardGroupReq(pydantic.BaseModel):
 
 
 class CardHolderNoteListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CardholderNoteResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardholderNoteResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CardListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CardResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CardProductListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CardProductResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardProductResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CardResponse(pydantic.BaseModel):
-    account_token: str
-    created_time: str
-    token: str
-    updated_time: str
-    user_token: str
+    account_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class CardTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CardTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CardholderAddressListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CardholderAddressResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardholderAddressResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CardholderAddressResponse(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    address_1: str
+    address_1: typing.Optional[str] = None
     address_2: typing.Optional[str] = None
     business_token: typing.Optional[str] = None
-    city: str
-    country: str
-    created_time: str
-    first_name: str
+    city: typing.Optional[str] = None
+    country: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
     is_default_address: typing.Optional[bool] = None
-    last_modified_time: str
-    last_name: str
+    last_modified_time: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
     phone: typing.Optional[str] = None
-    postal_code: str
-    state: str
-    token: str
+    postal_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
-    zip: str
+    zip: typing.Optional[str] = None
 
 
 class CashloadsResponseModel(pydantic.BaseModel):
-    vendor_product_id: str
+    vendor_product_id: typing.Optional[str] = None
 
 
 class ChargebackListResponse(pydantic.BaseModel):
-    count: int
-    data: list["ChargebackResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ChargebackResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ChargebackTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["ChargebackTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ChargebackTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ChargebackUpdateRequest(pydantic.BaseModel):
@@ -890,19 +890,19 @@ class ClearingModel(pydantic.BaseModel):
 
 
 class CommandoModeListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CommandoModeResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CommandoModeResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class CommandoModeTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CommandoModeTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CommandoModeTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ConfigFeeScheduleEntry(pydantic.BaseModel):
@@ -919,22 +919,22 @@ class ConfigFeeScheduleReq(pydantic.BaseModel):
 
 
 class ConfigFeeScheduleResponse(pydantic.BaseModel):
-    active: bool
-    created_date: str
-    schedule: list["ConfigFeeScheduleEntry"]
-    type_: "AccountProductFeeType" = pydantic.Field(alias="type")
-    updated_date: str
+    active: typing.Optional[bool] = None
+    created_date: typing.Optional[str] = None
+    schedule: typing.Optional[list['ConfigFeeScheduleEntry']] = None
+    type_: typing.Optional['AccountProductFeeType'] = pydantic.Field(default=None, alias='type')
+    updated_date: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class CurrencyBalance(pydantic.BaseModel):
-    available_balance: float
-    cached_balance: float
-    credit_balance: float
-    impacted_amount: float
-    ledger_balance: float
-    pending_credits: float
+    available_balance: typing.Optional[float] = None
+    cached_balance: typing.Optional[float] = None
+    credit_balance: typing.Optional[float] = None
+    impacted_amount: typing.Optional[float] = None
+    ledger_balance: typing.Optional[float] = None
+    pending_credits: typing.Optional[float] = None
 
 
 class CurrencyCode(str, enum.Enum):
@@ -963,25 +963,25 @@ class DDARequest(pydantic.BaseModel):
 
 
 class DelinquencyBucketResponse(pydantic.BaseModel):
-    bucket_number: int
-    current_due: float
-    days_past_due: int
-    past_due_carried_forward: float
-    payment_due_date: str
-    total_due: float
+    bucket_number: typing.Optional[int] = None
+    current_due: typing.Optional[float] = None
+    days_past_due: typing.Optional[int] = None
+    past_due_carried_forward: typing.Optional[float] = None
+    payment_due_date: typing.Optional[str] = None
+    total_due: typing.Optional[float] = None
 
 
 class DelinquencyStateResponse(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     buckets: typing.Optional[list["DelinquencyBucketResponse"]] = None
-    current_due: float
+    current_due: typing.Optional[float] = None
     date_account_current: typing.Optional[str] = None
     date_account_delinquent: typing.Optional[str] = None
     delinquent_days_past_statement_end_date: typing.Optional[int] = None
-    is_delinquent: bool
-    total_days_past_due: int
-    total_due: float
-    total_past_due: float
+    is_delinquent: typing.Optional[bool] = None
+    total_days_past_due: typing.Optional[int] = None
+    total_due: typing.Optional[float] = None
+    total_past_due: typing.Optional[float] = None
 
 
 class DelinquencyStatus(str, enum.Enum):
@@ -990,20 +990,20 @@ class DelinquencyStatus(str, enum.Enum):
 
 
 class DelinquencyTransitionResponse(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     bucket_count: typing.Optional[float] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     current_due: typing.Optional[float] = None
-    impact_time: str
-    is_rolled_back: bool
+    impact_time: typing.Optional[str] = None
+    is_rolled_back: typing.Optional[bool] = None
     oldest_payment_due_date: typing.Optional[str] = None
-    original_status: "DelinquencyStatus"
-    status: "DelinquencyStatus"
-    token: str
+    original_status: typing.Optional['DelinquencyStatus'] = None
+    status: typing.Optional['DelinquencyStatus'] = None
+    token: typing.Optional[str] = None
     total_due: typing.Optional[float] = None
     total_past_due: typing.Optional[float] = None
-    transition_trigger_reason: "DelinquencyTransitionTriggerReason"
-    transition_trigger_time: str
+    transition_trigger_reason: typing.Optional['DelinquencyTransitionTriggerReason'] = None
+    transition_trigger_time: typing.Optional[str] = None
     updated_time: typing.Optional[str] = None
 
 
@@ -1019,19 +1019,19 @@ class DelinquencyTransitionTriggerReason(str, enum.Enum):
 
 
 class DelinquencyTransitionsResponsePage(pydantic.BaseModel):
-    count: int
-    data: list["DelinquencyTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DelinquencyTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DepositAccountResponse(pydantic.BaseModel):
-    account_number: str
+    account_number: typing.Optional[str] = None
     allow_immediate_credit: typing.Optional[bool] = None
     business_token: typing.Optional[str] = None
-    routing_number: str
-    token: str
+    routing_number: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
 
 
@@ -1040,43 +1040,43 @@ class DepositAccountUpdateRequest(pydantic.BaseModel):
 
 
 class DepositDepositResponse(pydantic.BaseModel):
-    amount: float
-    business_token: str
-    company_discretionary_data: str
-    company_entry_description: str
-    company_identification: str
-    company_name: str
-    created_time: str
-    direct_deposit_account_token: str
-    individual_identification_number: str
-    individual_name: str
-    last_modified_time: str
-    settlement_date: str
-    standard_entry_class_code: str
-    state: str
-    state_reason: str
-    state_reason_code: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
-    user_token: str
+    amount: typing.Optional[float] = None
+    business_token: typing.Optional[str] = None
+    company_discretionary_data: typing.Optional[str] = None
+    company_entry_description: typing.Optional[str] = None
+    company_identification: typing.Optional[str] = None
+    company_name: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    direct_deposit_account_token: typing.Optional[str] = None
+    individual_identification_number: typing.Optional[str] = None
+    individual_name: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    settlement_date: typing.Optional[str] = None
+    standard_entry_class_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    state_reason: typing.Optional[str] = None
+    state_reason_code: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
+    user_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class DigitalWalletTokenListResponse(pydantic.BaseModel):
-    count: int
-    data: list["DigitalWalletToken"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DigitalWalletToken']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DigitalWalletTokenTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["DigitalWalletTokenTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DigitalWalletTokenTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DigitalWalletTokenization(pydantic.BaseModel):
@@ -1085,11 +1085,11 @@ class DigitalWalletTokenization(pydantic.BaseModel):
 
 
 class DirectDepositAccountListResponse(pydantic.BaseModel):
-    count: int
-    data: list["DirectDepositAccountResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DirectDepositAccountResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DirectDepositAccountRequest(pydantic.BaseModel):
@@ -1112,11 +1112,11 @@ class DirectDepositAccountTransitionRequest(pydantic.BaseModel):
 
 
 class DirectDepositListResponse(pydantic.BaseModel):
-    count: int
-    data: list["DepositDepositResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DepositDepositResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DirectDepositRequest(pydantic.BaseModel):
@@ -1140,11 +1140,11 @@ class DirectDepositRequest(pydantic.BaseModel):
 
 
 class DirectDepositTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["DirectDepositTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DirectDepositTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DirectDepositTransitionRequest(pydantic.BaseModel):
@@ -1162,16 +1162,16 @@ class DirectDepositTransitionRequest(pydantic.BaseModel):
 
 
 class DirectDepositTransitionResponse(pydantic.BaseModel):
-    channel: str
-    created_time: str
-    direct_deposit_account_token: str
-    direct_deposit_token: str
-    reason: str
-    reason_code: str
-    state: str
-    token: str
-    transaction_token: str
-    type_: str = pydantic.Field(alias="type")
+    channel: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    direct_deposit_account_token: typing.Optional[str] = None
+    direct_deposit_token: typing.Optional[str] = None
+    reason: typing.Optional[str] = None
+    reason_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -1192,29 +1192,29 @@ class DisputeCreateReq(pydantic.BaseModel):
 
 
 class DisputeModel(pydantic.BaseModel):
-    case_management_identifier: str
-    reason: str
+    case_management_identifier: typing.Optional[str] = None
+    reason: typing.Optional[str] = None
 
 
 class DisputeResponse(pydantic.BaseModel):
-    account_token: str
-    amount: float
-    category: "DisputeCategory"
-    created_time: str
-    ledger_entry_token: str
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
+    category: typing.Optional['DisputeCategory'] = None
+    created_time: typing.Optional[str] = None
+    ledger_entry_token: typing.Optional[str] = None
     notes: typing.Optional[str] = None
     resolved_at: typing.Optional[str] = None
-    status: "DisputeStatus"
-    token: str
-    updated_time: str
+    status: typing.Optional['DisputeStatus'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class DisputeResponsePage(pydantic.BaseModel):
-    count: int
-    data: list["DisputeResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['DisputeResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class DisputeStatus(str, enum.Enum):
@@ -1237,17 +1237,17 @@ class DisputeTransitionReq(pydantic.BaseModel):
 
 
 class DisputeTransitionResponse(pydantic.BaseModel):
-    account_token: str
-    amount: float
-    created_time: str
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
     notes: typing.Optional[str] = None
-    status: "DisputeStatus"
-    token: str
+    status: typing.Optional['DisputeStatus'] = None
+    token: typing.Optional[str] = None
 
 
 class Error(pydantic.BaseModel):
-    code: int
-    message: str
+    code: typing.Optional[int] = None
+    message: typing.Optional[str] = None
 
 
 class ExpirationOffset(pydantic.BaseModel):
@@ -1257,11 +1257,11 @@ class ExpirationOffset(pydantic.BaseModel):
 
 
 class FeeListResponse(pydantic.BaseModel):
-    count: int
-    data: list["FeeResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['FeeResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class FeeMethod(str, enum.Enum):
@@ -1289,23 +1289,23 @@ class FeeType(str, enum.Enum):
 
 
 class FinalizeMigrationStatusResponse(pydantic.BaseModel):
-    account_token: str
-    available_credit_adjustment: float
-    created_time: str
-    current_balance_adjustment: float
-    expected_available_credit: float
-    expected_current_balance: float
-    final_available_credit: float
-    final_current_balance: float
-    status: str
-    token: str
-    updated_time: str
-    user_token: str
+    account_token: typing.Optional[str] = None
+    available_credit_adjustment: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    current_balance_adjustment: typing.Optional[float] = None
+    expected_available_credit: typing.Optional[float] = None
+    expected_current_balance: typing.Optional[float] = None
+    final_available_credit: typing.Optional[float] = None
+    final_current_balance: typing.Optional[float] = None
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class ForbiddenError(pydantic.BaseModel):
-    error_code: str
-    error_message: str
+    error_code: typing.Optional[str] = None
+    error_message: typing.Optional[str] = None
 
 
 class FraudFeedbackRequest(pydantic.BaseModel):
@@ -1317,21 +1317,21 @@ class FraudFeedbackRequest(pydantic.BaseModel):
 
 
 class FraudFeedbackResponse(pydantic.BaseModel):
-    message: str
+    message: typing.Optional[str] = None
 
 
 class FulfillmentAddressResponse(pydantic.BaseModel):
-    address1: str
-    address2: str
-    city: str
-    country: str
-    first_name: str
-    last_name: str
-    middle_name: str
-    phone: str
-    postal_code: str
-    state: str
-    zip: str
+    address1: typing.Optional[str] = None
+    address2: typing.Optional[str] = None
+    city: typing.Optional[str] = None
+    country: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
+    middle_name: typing.Optional[str] = None
+    phone: typing.Optional[str] = None
+    postal_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class FulfillmentRequest(pydantic.BaseModel):
@@ -1340,24 +1340,24 @@ class FulfillmentRequest(pydantic.BaseModel):
 
 
 class FulfillmentResponse(pydantic.BaseModel):
-    card_personalization: "CardPersonalization"
+    card_personalization: typing.Optional['CardPersonalization'] = None
     shipping: typing.Optional["ShippingInformationResponse"] = None
 
 
 class FundingAccountListResponse(pydantic.BaseModel):
-    count: int
-    data: list["FundingAccountResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['FundingAccountResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class GPAUnloadListResponse(pydantic.BaseModel):
-    count: int
-    data: list["GpaReturns"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['GpaReturns']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class IdentificationRequestModel(pydantic.BaseModel):
@@ -1370,10 +1370,10 @@ class IdentificationRequestModel(pydantic.BaseModel):
 
 
 class IdentificationResponseModel(pydantic.BaseModel):
-    expiration_date: str
-    issuing_country: str
-    type_: str = pydantic.Field(alias="type")
-    value: str
+    expiration_date: typing.Optional[str] = None
+    issuing_country: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
+    value: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -1400,91 +1400,91 @@ class InterestOnGraceReactivationEnum(str, enum.Enum):
 
 
 class InternalServerError(pydantic.BaseModel):
-    error_code: str
-    error_message: str
+    error_code: typing.Optional[str] = None
+    error_message: typing.Optional[str] = None
 
 
 class JournalEntriesPage(pydantic.BaseModel):
-    count: int
-    data: list["JournalEntry"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['JournalEntry']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class JournalEntry(pydantic.BaseModel):
-    account_token: str
-    amount: float
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
     card_token: typing.Optional[str] = None
-    created_time: str
-    currency_code: "CurrencyCode"
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
     detail_object: typing.Optional[dict[str, typing.Any]] = None
-    detail_token: str
-    group: str
-    id: str
-    impact_time: str
+    detail_token: typing.Optional[str] = None
+    group: typing.Optional[str] = None
+    id: typing.Optional[str] = None
+    impact_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     original_currency: typing.Optional["OriginalCurrency"] = None
     program_migration_time: typing.Optional[str] = None
     related_token: typing.Optional[str] = None
-    request_time: str
+    request_time: typing.Optional[str] = None
     root_token: typing.Optional[str] = None
-    status: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
-    user_token: str
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
+    user_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class KYCListResponse(pydantic.BaseModel):
-    count: int
-    data: list["KycResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['KycResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class LedgerEntriesPage(pydantic.BaseModel):
-    count: int
-    data: list["LedgerEntry"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['LedgerEntry']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class LedgerEntry(pydantic.BaseModel):
-    account_token: str
-    amount: float
-    card_token: str
-    created_time: str
-    currency_code: "CurrencyCode"
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
     detail_object: typing.Optional[dict[str, typing.Any]] = None
-    detail_token: str
-    group: str
-    id: str
-    impact_time: str
-    memo: str
+    detail_token: typing.Optional[str] = None
+    group: typing.Optional[str] = None
+    id: typing.Optional[str] = None
+    impact_time: typing.Optional[str] = None
+    memo: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     original_currency: typing.Optional["OriginalCurrency"] = None
     related_token: typing.Optional[str] = None
-    request_time: str
+    request_time: typing.Optional[str] = None
     root_token: typing.Optional[str] = None
-    status: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class LinkedAccountBalanceResponse(pydantic.BaseModel):
-    account_balance: float
-    available_balance: float
-    balance_iso_currency_code: str
-    created_time: str
-    last_modified_time: str
-    processor_token: str
+    account_balance: typing.Optional[float] = None
+    available_balance: typing.Optional[float] = None
+    balance_iso_currency_code: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    processor_token: typing.Optional[str] = None
 
 
 class MCCConfig(pydantic.BaseModel):
@@ -1492,26 +1492,26 @@ class MCCConfig(pydantic.BaseModel):
 
 
 class MCCGroupListResponse(pydantic.BaseModel):
-    count: int
-    data: list["MccGroupModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['MccGroupModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class MaxAPRSchedulesResponse(pydantic.BaseModel):
     end_date: typing.Optional[str] = None
-    reason: str
-    start_date: str
-    value: float
+    reason: typing.Optional[str] = None
+    start_date: typing.Optional[str] = None
+    value: typing.Optional[float] = None
 
 
 class MerchantGroupListResponse(pydantic.BaseModel):
-    count: int
-    data: list["MerchantGroupResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['MerchantGroupResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class MerchantScope(pydantic.BaseModel):
@@ -1532,12 +1532,12 @@ class MigrateDisputeInterestAdjustment(pydantic.BaseModel):
 
 
 class MigrationResponse(pydantic.BaseModel):
-    success: bool
+    success: typing.Optional[bool] = None
 
 
 class MinOffset(pydantic.BaseModel):
-    unit: str
-    value: int
+    unit: typing.Optional[str] = None
+    value: typing.Optional[int] = None
 
 
 class OrderScope(pydantic.BaseModel):
@@ -1546,8 +1546,8 @@ class OrderScope(pydantic.BaseModel):
 
 
 class OriginalCurrency(pydantic.BaseModel):
-    amount: float
-    code: str
+    amount: typing.Optional[float] = None
+    code: typing.Optional[str] = None
 
 
 class PTCAddress(pydantic.BaseModel):
@@ -1579,8 +1579,8 @@ class PaymentAllocationOrderEnum(str, enum.Enum):
 
 
 class PaymentAllocationResponse(pydantic.BaseModel):
-    amount: float
-    bucket: str
+    amount: typing.Optional[float] = None
+    bucket: typing.Optional[str] = None
 
 
 class PaymentCreateReq(pydantic.BaseModel):
@@ -1596,47 +1596,47 @@ class PaymentCreateReq(pydantic.BaseModel):
 
 
 class PaymentDetailResponse(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     allocations: typing.Optional[list["PaymentAllocationResponse"]] = None
-    amount: float
-    created_time: str
-    currency_code: "CurrencyCode"
-    description: str
-    hold_days: int
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
+    description: typing.Optional[str] = None
+    hold_days: typing.Optional[int] = None
     hold_end_time: typing.Optional[str] = None
     is_manually_released: typing.Optional[bool] = None
     metadata: typing.Optional[str] = None
-    method: str
+    method: typing.Optional[str] = None
     on_hold: typing.Optional[bool] = None
     payment_schedule_token: typing.Optional[str] = None
     payment_source_token: typing.Optional[str] = None
     program_migration_time: typing.Optional[str] = None
     refund_details: typing.Optional["RefundDetailsResponse"] = None
     returned_details: typing.Optional["ReturnedDetails"] = None
-    status: "PaymentStatus"
-    token: str
-    transitions: list["PaymentTransitionResponse"]
-    updated_time: str
+    status: typing.Optional['PaymentStatus'] = None
+    token: typing.Optional[str] = None
+    transitions: typing.Optional[list['PaymentTransitionResponse']] = None
+    updated_time: typing.Optional[str] = None
     waive_returned_payment_fee: typing.Optional[bool] = None
 
 
 class PaymentReminderPage(pydantic.BaseModel):
-    count: int
-    data: list["PaymentReminderResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PaymentReminderResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PaymentReminderResponse(pydantic.BaseModel):
-    account_token: str
-    created_time: str
-    days_until_due: int
-    payment_cutoff_date: str
-    payment_due_date: str
-    remaining_minimum_payment_due: float
-    statement_summary_token: str
-    token: str
+    account_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    days_until_due: typing.Optional[int] = None
+    payment_cutoff_date: typing.Optional[str] = None
+    payment_due_date: typing.Optional[str] = None
+    remaining_minimum_payment_due: typing.Optional[float] = None
+    statement_summary_token: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class PaymentScheduleAmountCategory(str, enum.Enum):
@@ -1664,26 +1664,26 @@ class PaymentScheduleFrequency(str, enum.Enum):
 
 
 class PaymentSchedulePage(pydantic.BaseModel):
-    count: int
-    data: list["PaymentScheduleResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PaymentScheduleResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PaymentScheduleResponse(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     amount: typing.Optional[float] = None
-    amount_category: "PaymentScheduleAmountCategory"
+    amount_category: typing.Optional['PaymentScheduleAmountCategory'] = None
     created_time: typing.Optional[str] = None
-    currency_code: "CurrencyCode"
+    currency_code: typing.Optional['CurrencyCode'] = None
     description: typing.Optional[str] = None
-    frequency: "PaymentScheduleFrequency"
+    frequency: typing.Optional['PaymentScheduleFrequency'] = None
     next_payment_impact_date: typing.Optional[str] = None
     payment_day: typing.Optional[str] = None
     payment_source_token: typing.Optional[str] = None
-    status: "PaymentScheduleStatus"
-    token: str
+    status: typing.Optional['PaymentScheduleStatus'] = None
+    token: typing.Optional[str] = None
     updated_time: typing.Optional[str] = None
 
 
@@ -1699,20 +1699,20 @@ class PaymentScheduleTransitionCreateReq(pydantic.BaseModel):
 
 
 class PaymentScheduleTransitionPage(pydantic.BaseModel):
-    count: int
-    data: list["PaymentScheduleTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PaymentScheduleTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PaymentScheduleTransitionResponse(pydantic.BaseModel):
-    account_token: str
-    created_time: str
-    payment_schedule_token: str
-    status: "PaymentScheduleStatus"
-    token: str
-    updated_time: str
+    account_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    payment_schedule_token: typing.Optional[str] = None
+    status: typing.Optional['PaymentScheduleStatus'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class PaymentSourceCreateReq(pydantic.BaseModel):
@@ -1732,30 +1732,30 @@ class PaymentSourceCreateReq(pydantic.BaseModel):
 
 
 class PaymentSourcePage(pydantic.BaseModel):
-    count: int
-    data: list["PaymentSourceResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PaymentSourceResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PaymentSourceResponse(pydantic.BaseModel):
-    account_suffix: str
-    account_token: str
+    account_suffix: typing.Optional[str] = None
+    account_token: typing.Optional[str] = None
     bank_name: typing.Optional[str] = None
-    business_token: str
-    created_time: str
-    last_modified_time: str
-    metadata: dict[str, typing.Any]
-    name: str
-    owner: str
-    routing_number: str
-    source_type: str
-    status: "PaymentSourceStatusEnum"
-    token: str
-    user_token: str
-    verification_notes: str
-    verification_status: str
+    business_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    metadata: typing.Optional[dict[str, typing.Any]] = None
+    name: typing.Optional[str] = None
+    owner: typing.Optional[str] = None
+    routing_number: typing.Optional[str] = None
+    source_type: typing.Optional[str] = None
+    status: typing.Optional['PaymentSourceStatusEnum'] = None
+    token: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
+    verification_notes: typing.Optional[str] = None
+    verification_status: typing.Optional[str] = None
 
 
 class PaymentSourceStatusEnum(str, enum.Enum):
@@ -1789,52 +1789,52 @@ class PaymentTransitionReq(pydantic.BaseModel):
 
 
 class PaymentTransitionResponse(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
-    payment_token: str
-    status: "PaymentStatus"
-    token: str
+    payment_token: typing.Optional[str] = None
+    status: typing.Optional['PaymentStatus'] = None
+    token: typing.Optional[str] = None
 
 
 class PaymentsPage(pydantic.BaseModel):
-    count: int
-    data: list["PaymentDetailResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PaymentDetailResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PeriodicFeeSchedule(pydantic.BaseModel):
-    amount: float
-    effective_date: str
-    next_fee_impact_date: str
-    type_: str = pydantic.Field(alias="type")
+    amount: typing.Optional[float] = None
+    effective_date: typing.Optional[str] = None
+    next_fee_impact_date: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class PeriodicFeeSchedulePage(pydantic.BaseModel):
-    count: int
-    data: list["PeriodicFeeSchedule"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PeriodicFeeSchedule']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PoliciesDocumentPage(pydantic.BaseModel):
-    count: int
-    data: list["PolicyDocumentResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PolicyDocumentResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PoliciesProductPage(pydantic.BaseModel):
-    count: int
-    data: list["PolicyProductResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PolicyProductResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PolicyAprCreateReq(pydantic.BaseModel):
@@ -1851,19 +1851,19 @@ class PolicyAprPurchaseReq(pydantic.BaseModel):
 
 
 class PolicyAprPurchaseResponse(pydantic.BaseModel):
-    external_token: str
-    name: str
-    tiers: list["PolicyAprTierResponse"]
+    external_token: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    tiers: typing.Optional[list['PolicyAprTierResponse']] = None
 
 
 class PolicyAprResponse(pydantic.BaseModel):
-    created_time: str
-    description: str
-    effective_date: str
-    name: str
-    purchases: "PolicyAprPurchaseResponse"
-    token: str
-    updated_time: str
+    created_time: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    effective_date: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    purchases: typing.Optional['PolicyAprPurchaseResponse'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class PolicyAprTierReq(pydantic.BaseModel):
@@ -1871,8 +1871,8 @@ class PolicyAprTierReq(pydantic.BaseModel):
 
 
 class PolicyAprTierResponse(pydantic.BaseModel):
-    apr: float
-    margin_rate: float
+    apr: typing.Optional[float] = None
+    margin_rate: typing.Optional[float] = None
 
 
 class PolicyAprUpdateReq(pydantic.BaseModel):
@@ -1883,11 +1883,11 @@ class PolicyAprUpdateReq(pydantic.BaseModel):
 
 
 class PolicyAprsPage(pydantic.BaseModel):
-    count: int
-    data: list["PolicyAprResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PolicyAprResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PolicyDocumentAssetAndTemplateReq(pydantic.BaseModel):
@@ -1896,12 +1896,12 @@ class PolicyDocumentAssetAndTemplateReq(pydantic.BaseModel):
 
 
 class PolicyDocumentAssetAndTemplateResponse(pydantic.BaseModel):
-    asset_created_time: str
-    asset_token: str
-    asset_urls: "PolicyDocumentAssetURLs"
-    template_created_time: str
-    template_token: str
-    template_urls: "PolicyDocumentTemplateURLs"
+    asset_created_time: typing.Optional[str] = None
+    asset_token: typing.Optional[str] = None
+    asset_urls: typing.Optional['PolicyDocumentAssetURLs'] = None
+    template_created_time: typing.Optional[str] = None
+    template_token: typing.Optional[str] = None
+    template_urls: typing.Optional['PolicyDocumentTemplateURLs'] = None
 
 
 class PolicyDocumentAssetReq(pydantic.BaseModel):
@@ -1909,15 +1909,15 @@ class PolicyDocumentAssetReq(pydantic.BaseModel):
 
 
 class PolicyDocumentAssetResponse(pydantic.BaseModel):
-    asset_created_time: str
-    asset_token: str
-    asset_urls: "PolicyDocumentAssetURLs"
+    asset_created_time: typing.Optional[str] = None
+    asset_token: typing.Optional[str] = None
+    asset_urls: typing.Optional['PolicyDocumentAssetURLs'] = None
 
 
 class PolicyDocumentAssetURLs(pydantic.BaseModel):
-    html: str
-    pdf: str
-    png: str
+    html: typing.Optional[str] = None
+    pdf: typing.Optional[str] = None
+    png: typing.Optional[str] = None
 
 
 class PolicyDocumentCreateReq(pydantic.BaseModel):
@@ -1941,23 +1941,23 @@ class PolicyDocumentCreateReq(pydantic.BaseModel):
 
 
 class PolicyDocumentResponse(pydantic.BaseModel):
-    account_statement: "PolicyDocumentTemplateResponse"
-    benefits_disclosure_premium: "PolicyDocumentAssetResponse"
-    benefits_disclosure_traditional: "PolicyDocumentAssetResponse"
-    card_member_agreement: "PolicyDocumentAssetResponse"
-    created_time: str
-    e_disclosure: "PolicyDocumentAssetResponse"
-    name: str
-    noaa_multiple_reason_with_dodd_frank: "PolicyDocumentTemplateResponse"
-    noaa_single_reason: "PolicyDocumentTemplateResponse"
-    noaa_single_reason_with_dodd_frank: "PolicyDocumentTemplateResponse"
-    pre_qualification_disclosure: "PolicyDocumentAssetAndTemplateResponse"
-    privacy_policy: "PolicyDocumentAssetResponse"
-    rewards_disclosure: "PolicyDocumentAssetAndTemplateResponse"
-    summary_of_credit_terms: "PolicyDocumentAssetAndTemplateResponse"
-    terms_schedule: "PolicyDocumentTemplateResponse"
-    token: str
-    updated_time: str
+    account_statement: typing.Optional['PolicyDocumentTemplateResponse'] = None
+    benefits_disclosure_premium: typing.Optional['PolicyDocumentAssetResponse'] = None
+    benefits_disclosure_traditional: typing.Optional['PolicyDocumentAssetResponse'] = None
+    card_member_agreement: typing.Optional['PolicyDocumentAssetResponse'] = None
+    created_time: typing.Optional[str] = None
+    e_disclosure: typing.Optional['PolicyDocumentAssetResponse'] = None
+    name: typing.Optional[str] = None
+    noaa_multiple_reason_with_dodd_frank: typing.Optional['PolicyDocumentTemplateResponse'] = None
+    noaa_single_reason: typing.Optional['PolicyDocumentTemplateResponse'] = None
+    noaa_single_reason_with_dodd_frank: typing.Optional['PolicyDocumentTemplateResponse'] = None
+    pre_qualification_disclosure: typing.Optional['PolicyDocumentAssetAndTemplateResponse'] = None
+    privacy_policy: typing.Optional['PolicyDocumentAssetResponse'] = None
+    rewards_disclosure: typing.Optional['PolicyDocumentAssetAndTemplateResponse'] = None
+    summary_of_credit_terms: typing.Optional['PolicyDocumentAssetAndTemplateResponse'] = None
+    terms_schedule: typing.Optional['PolicyDocumentTemplateResponse'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class PolicyDocumentTemplateReq(pydantic.BaseModel):
@@ -1965,13 +1965,13 @@ class PolicyDocumentTemplateReq(pydantic.BaseModel):
 
 
 class PolicyDocumentTemplateResponse(pydantic.BaseModel):
-    template_created_time: str
-    template_token: str
-    template_urls: "PolicyDocumentTemplateURLs"
+    template_created_time: typing.Optional[str] = None
+    template_token: typing.Optional[str] = None
+    template_urls: typing.Optional['PolicyDocumentTemplateURLs'] = None
 
 
 class PolicyDocumentTemplateURLs(pydantic.BaseModel):
-    html: str
+    html: typing.Optional[str] = None
 
 
 class PolicyDocumentUpdateReq(pydantic.BaseModel):
@@ -2025,12 +2025,12 @@ class PolicyFeePeriodic(pydantic.BaseModel):
 
 
 class PolicyFeeResponse(pydantic.BaseModel):
-    account: "PolicyFeeAccount"
-    created_time: str
-    description: str
-    name: str
-    token: str
-    updated_time: str
+    account: typing.Optional['PolicyFeeAccount'] = None
+    created_time: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class PolicyFeeUpdateReq(pydantic.BaseModel):
@@ -2041,19 +2041,19 @@ class PolicyFeeUpdateReq(pydantic.BaseModel):
 
 
 class PolicyFeesPage(pydantic.BaseModel):
-    count: int
-    data: list["PolicyFeeResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PolicyFeeResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PolicyOfferResponse(pydantic.BaseModel):
-    created_time: str
-    description: str
-    name: str
-    token: str
-    updated_time: str
+    created_time: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class PolicyProductAddCardProductReq(pydantic.BaseModel):
@@ -2072,9 +2072,9 @@ class PolicyProductCardProductReq(pydantic.BaseModel):
 
 
 class PolicyProductCardProductResponse(pydantic.BaseModel):
-    level: "PolicyProductCardProductLevel"
-    network: str
-    token: str
+    level: typing.Optional['PolicyProductCardProductLevel'] = None
+    network: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class PolicyProductCreateReq(pydantic.BaseModel):
@@ -2116,20 +2116,20 @@ class PolicyProductPaymentConfiguration(pydantic.BaseModel):
 
 
 class PolicyProductResponse(pydantic.BaseModel):
-    card_products: list["PolicyProductCardProductResponse"]
-    classification: "ProductClassification"
-    created_time: str
-    credit_line: "ProductCreditLine"
-    currency_code: "CurrencyCode"
-    description: str
-    interest_calculation: "InterestCalculation"
-    name: str
-    payments: "PolicyProductPaymentConfiguration"
-    product_sub_type: "ProductSubType"
-    product_type: "ProductType"
-    token: str
-    updated_time: str
-    usage: list["BalanceType"]
+    card_products: typing.Optional[list['PolicyProductCardProductResponse']] = None
+    classification: typing.Optional['ProductClassification'] = None
+    created_time: typing.Optional[str] = None
+    credit_line: typing.Optional['ProductCreditLine'] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
+    description: typing.Optional[str] = None
+    interest_calculation: typing.Optional['InterestCalculation'] = None
+    name: typing.Optional[str] = None
+    payments: typing.Optional['PolicyProductPaymentConfiguration'] = None
+    product_sub_type: typing.Optional['ProductSubType'] = None
+    product_type: typing.Optional['ProductType'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
+    usage: typing.Optional[list['BalanceType']] = None
 
 
 class PolicyProductUpdateReq(pydantic.BaseModel):
@@ -2170,11 +2170,11 @@ class PolicyRewardExclusions(pydantic.BaseModel):
 
 
 class PolicyRewardPage(pydantic.BaseModel):
-    count: int
-    data: list["PolicyRewardResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PolicyRewardResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PolicyRewardPlatformRule(pydantic.BaseModel):
@@ -2207,18 +2207,18 @@ class PolicyRewardReq(pydantic.BaseModel):
 
 
 class PolicyRewardResponse(pydantic.BaseModel):
-    accrual_strategy: "PolicyRewardAccrualType"
-    conversions: list["PolicyRewardConversion"]
-    created_time: str
-    description: str
-    exclusions: "PolicyRewardExclusions"
-    name: str
-    redemption_strategy: "PolicyRewardRedemptionStrategy"
-    rounding_strategy: "PolicyRewardRoundingStrategy"
-    rules: list["PolicyRewardPlatformRule"]
-    settlement_strategy: "PolicyRewardSettlementType"
-    token: str
-    updated_time: str
+    accrual_strategy: typing.Optional['PolicyRewardAccrualType'] = None
+    conversions: typing.Optional[list['PolicyRewardConversion']] = None
+    created_time: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    exclusions: typing.Optional['PolicyRewardExclusions'] = None
+    name: typing.Optional[str] = None
+    redemption_strategy: typing.Optional['PolicyRewardRedemptionStrategy'] = None
+    rounding_strategy: typing.Optional['PolicyRewardRoundingStrategy'] = None
+    rules: typing.Optional[list['PolicyRewardPlatformRule']] = None
+    settlement_strategy: typing.Optional['PolicyRewardSettlementType'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class PolicyRewardRoundingStrategy(str, enum.Enum):
@@ -2267,8 +2267,8 @@ class PostTokenizationAuthenticationDecisionRequest(pydantic.BaseModel):
 
 
 class PostTokenizationAuthenticationDecisionResponse(pydantic.BaseModel):
-    message: str
-    status: str
+    message: typing.Optional[str] = None
+    status: typing.Optional[str] = None
 
 
 class PrimaryContactInfoModel(pydantic.BaseModel):
@@ -2345,26 +2345,26 @@ class ProductMinPaymentPercentage(pydantic.BaseModel):
 
 
 class ProductResponse(pydantic.BaseModel):
-    card_product_tokens: list[str]
-    classification: "ProductClassification"
-    config: "ProductConfig"
-    created_time: str
-    credit_line: "ProductCreditLine"
-    currency_code: "CurrencyCode"
-    description: str
-    interest_calculation: "InterestCalculation"
-    min_payment_calculation: "ProductMinPaymentCalculation"
-    min_payment_flat_amount: float
-    min_payment_percentage: float
-    name: str
-    parent_product_token: str
-    payment_allocation_order: list["PaymentAllocationOrderEnum"]
-    product_sub_type: "ProductSubType"
-    product_type: "ProductType"
-    status: "ResourceStatus"
-    token: str
-    updated_time: str
-    usage: list["BalanceType"]
+    card_product_tokens: typing.Optional[list[str]] = None
+    classification: typing.Optional['ProductClassification'] = None
+    config: typing.Optional['ProductConfig'] = None
+    created_time: typing.Optional[str] = None
+    credit_line: typing.Optional['ProductCreditLine'] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
+    description: typing.Optional[str] = None
+    interest_calculation: typing.Optional['InterestCalculation'] = None
+    min_payment_calculation: typing.Optional['ProductMinPaymentCalculation'] = None
+    min_payment_flat_amount: typing.Optional[float] = None
+    min_payment_percentage: typing.Optional[float] = None
+    name: typing.Optional[str] = None
+    parent_product_token: typing.Optional[str] = None
+    payment_allocation_order: typing.Optional[list['PaymentAllocationOrderEnum']] = None
+    product_sub_type: typing.Optional['ProductSubType'] = None
+    product_type: typing.Optional['ProductType'] = None
+    status: typing.Optional['ResourceStatus'] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
+    usage: typing.Optional[list['BalanceType']] = None
 
 
 class ProductSubType(str, enum.Enum):
@@ -2377,30 +2377,30 @@ class ProductType(str, enum.Enum):
 
 
 class ProductsPage(pydantic.BaseModel):
-    count: int
-    data: list["ProductResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ProductResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ProgramFundingPage(pydantic.BaseModel):
-    count: int
-    data: list["ProgramFundingResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ProgramFundingResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ProgramFundingResponse(pydantic.BaseModel):
-    amount: float
-    created_time: str
-    currency_code: "CurrencyCode"
-    memo: str
-    post_time: str
-    short_code: str
-    token: str
-    updated_time: str
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
+    memo: typing.Optional[str] = None
+    post_time: typing.Optional[str] = None
+    short_code: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
 
 
 class ProgramGatewayCreateReq(pydantic.BaseModel):
@@ -2424,25 +2424,25 @@ class ProgramGatewayCustomHeaderResponse(pydantic.BaseModel):
 
 
 class ProgramGatewayPage(pydantic.BaseModel):
-    count: int
-    data: list["ProgramGatewayResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ProgramGatewayResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ProgramGatewayResponse(pydantic.BaseModel):
-    active: bool
-    basic_auth_password: str
-    basic_auth_username: str
-    created_time: str
-    custom_header: "ProgramGatewayCustomHeaderResponse"
-    mtls: bool
-    name: str
-    timeout_millis: int
-    token: str
-    updated_time: str
-    url: str
+    active: typing.Optional[bool] = None
+    basic_auth_password: typing.Optional[str] = None
+    basic_auth_username: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    custom_header: typing.Optional['ProgramGatewayCustomHeaderResponse'] = None
+    mtls: typing.Optional[bool] = None
+    name: typing.Optional[str] = None
+    timeout_millis: typing.Optional[int] = None
+    token: typing.Optional[str] = None
+    updated_time: typing.Optional[str] = None
+    url: typing.Optional[str] = None
 
 
 class ProgramGatewayUpdateReq(pydantic.BaseModel):
@@ -2458,51 +2458,51 @@ class ProgramGatewayUpdateReq(pydantic.BaseModel):
 
 
 class ProgramReserveTransactionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["ProgramReserveTransactionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ProgramReserveTransactionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ProgramTransferListResponse(pydantic.BaseModel):
-    count: int
-    data: list["ProgramTransferResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ProgramTransferResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ProgramTransferTypeListResponse(pydantic.BaseModel):
-    count: int
-    data: list["ProgramTransferTypeResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['ProgramTransferTypeResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PushToCardDisburseListResponse(pydantic.BaseModel):
-    count: int
-    data: list["PushToCardDisbursementResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PushToCardDisbursementResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class PushToCardListResponse(pydantic.BaseModel):
-    count: int
-    data: list["PushToCardResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['PushToCardResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class RealTimeFeeGroupListResponse(pydantic.BaseModel):
-    count: int
-    data: list["RealTimeFeeGroup"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['RealTimeFeeGroup']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class RefundCreateRequest(pydantic.BaseModel):
@@ -2523,9 +2523,9 @@ class RefundDetails(pydantic.BaseModel):
 
 
 class RefundDetailsResponse(pydantic.BaseModel):
-    description: str
-    method: "RefundMethod"
-    status: "RefundStatus"
+    description: typing.Optional[str] = None
+    method: typing.Optional['RefundMethod'] = None
+    status: typing.Optional['RefundStatus'] = None
 
 
 class RefundMethod(str, enum.Enum):
@@ -2534,17 +2534,17 @@ class RefundMethod(str, enum.Enum):
 
 
 class RefundResponse(pydantic.BaseModel):
-    account_token: str
-    amount: float
-    created_time: str
-    currency_code: "CurrencyCode"
+    account_token: typing.Optional[str] = None
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
     description: typing.Optional[str] = None
-    method: "RefundMethod"
+    method: typing.Optional['RefundMethod'] = None
     payment_source_token: typing.Optional[str] = None
-    status: "RefundStatus"
-    token: str
-    type_: "RefundType" = pydantic.Field(alias="type")
-    updated_time: str
+    status: typing.Optional['RefundStatus'] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional['RefundType'] = pydantic.Field(default=None, alias='type')
+    updated_time: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -2565,19 +2565,19 @@ class RefundTransitionRequest(pydantic.BaseModel):
 
 
 class RefundTransitionResponse(pydantic.BaseModel):
-    account_token: str
-    created_time: str
-    refund_token: str
-    status: "RefundStatus"
-    token: str
+    account_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    refund_token: typing.Optional[str] = None
+    status: typing.Optional['RefundStatus'] = None
+    token: typing.Optional[str] = None
 
 
 class RefundTransitionsPage(pydantic.BaseModel):
-    count: int
-    data: list["RefundTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['RefundTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class RefundType(str, enum.Enum):
@@ -2586,11 +2586,11 @@ class RefundType(str, enum.Enum):
 
 
 class RefundsPage(pydantic.BaseModel):
-    count: int
-    data: list["RefundResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['RefundResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class ResourceStatus(str, enum.Enum):
@@ -2608,8 +2608,8 @@ class RetryAchPaymentReq(pydantic.BaseModel):
 
 
 class ReturnedDetails(pydantic.BaseModel):
-    return_code: str
-    return_reason: str
+    return_code: typing.Optional[str] = None
+    return_reason: typing.Optional[str] = None
 
 
 class ReversalModel(pydantic.BaseModel):
@@ -2633,16 +2633,16 @@ class RewardCreateReq(pydantic.BaseModel):
 
 class RewardResponse(pydantic.BaseModel):
     account_token: typing.Optional[str] = None
-    amount: float
+    amount: typing.Optional[float] = None
     applied_to_amount: typing.Optional[float] = None
-    created_time: str
-    currency_code: "CurrencyCode"
-    description: str
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional['CurrencyCode'] = None
+    description: typing.Optional[str] = None
     method: typing.Optional["Method"] = None
     note: typing.Optional[str] = None
-    token: str
-    type_: "RewardType" = pydantic.Field(alias="type")
-    updated_time: str
+    token: typing.Optional[str] = None
+    type_: typing.Optional['RewardType'] = pydantic.Field(default=None, alias='type')
+    updated_time: typing.Optional[str] = None
     value: typing.Optional[float] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
@@ -2655,10 +2655,10 @@ class RewardType(str, enum.Enum):
 
 
 class ShippingInformationResponse(pydantic.BaseModel):
-    care_of_line: str
-    method: str
-    recipient_address: "FulfillmentAddressResponse"
-    return_address: "FulfillmentAddressResponse"
+    care_of_line: typing.Optional[str] = None
+    method: typing.Optional[str] = None
+    recipient_address: typing.Optional['FulfillmentAddressResponse'] = None
+    return_address: typing.Optional['FulfillmentAddressResponse'] = None
 
 
 class SimulateRefundTransitionRequest(pydantic.BaseModel):
@@ -2671,116 +2671,116 @@ class Special(pydantic.BaseModel):
 
 
 class StatementFile(pydantic.BaseModel):
-    account_token: str
-    closing_date: str
-    opening_date: str
-    signed_url: str
-    statement_summary_token: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    account_token: typing.Optional[str] = None
+    closing_date: typing.Optional[str] = None
+    opening_date: typing.Optional[str] = None
+    signed_url: typing.Optional[str] = None
+    statement_summary_token: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class StatementFilePage(pydantic.BaseModel):
-    count: int
-    data: list["StatementFile"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['StatementFile']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class StatementInterestCharge(pydantic.BaseModel):
-    amount: float
-    apr_type: str
-    apr_value: float
-    balance_subject_to_interest_rate: float
-    balance_type: str
+    amount: typing.Optional[float] = None
+    apr_type: typing.Optional[str] = None
+    apr_value: typing.Optional[float] = None
+    balance_subject_to_interest_rate: typing.Optional[float] = None
+    balance_type: typing.Optional[str] = None
 
 
 class StatementInterestChargesPage(pydantic.BaseModel):
-    account_token: str
-    data: list["StatementInterestCharge"]
-    statement_summary_token: str
+    account_token: typing.Optional[str] = None
+    data: typing.Optional[list['StatementInterestCharge']] = None
+    statement_summary_token: typing.Optional[str] = None
 
 
 class StatementPaymentInfo(pydantic.BaseModel):
-    created_time: str
-    minimum_payment_due: float
-    new_statement_balance: float
-    payment_cutoff_date: str
-    payment_due_date: str
-    statement_summary_token: str
-    three_year_savings: float
-    token: str
-    warnings: list["StatementPaymentWarning"]
+    created_time: typing.Optional[str] = None
+    minimum_payment_due: typing.Optional[float] = None
+    new_statement_balance: typing.Optional[float] = None
+    payment_cutoff_date: typing.Optional[str] = None
+    payment_due_date: typing.Optional[str] = None
+    statement_summary_token: typing.Optional[str] = None
+    three_year_savings: typing.Optional[float] = None
+    token: typing.Optional[str] = None
+    warnings: typing.Optional[list['StatementPaymentWarning']] = None
 
 
 class StatementPaymentWarning(pydantic.BaseModel):
-    disclosure: str
-    interest_paid: float
-    monthly_payment: float
-    pay_off_period: int
-    period_type: str
-    total_paid: float
-    type_: str = pydantic.Field(alias="type")
+    disclosure: typing.Optional[str] = None
+    interest_paid: typing.Optional[float] = None
+    monthly_payment: typing.Optional[float] = None
+    pay_off_period: typing.Optional[int] = None
+    period_type: typing.Optional[str] = None
+    total_paid: typing.Optional[float] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class StatementReward(pydantic.BaseModel):
-    created_time: str
-    current_billing_cycle_reward: float
-    previous_billing_cycle_reward: float
-    token: str
+    created_time: typing.Optional[str] = None
+    current_billing_cycle_reward: typing.Optional[float] = None
+    previous_billing_cycle_reward: typing.Optional[float] = None
+    token: typing.Optional[str] = None
 
 
 class StatementSummary(pydantic.BaseModel):
-    account_token: str
-    available_credit: float
-    closing_balance: float
-    closing_date: str
-    created_time: str
+    account_token: typing.Optional[str] = None
+    available_credit: typing.Optional[float] = None
+    closing_balance: typing.Optional[float] = None
+    closing_date: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
     credit_limit: typing.Optional[float] = None
-    credits: float
-    cycle_type: "CycleType"
-    days_in_billing_cycle: int
-    fees: float
-    interest: float
+    credits: typing.Optional[float] = None
+    cycle_type: typing.Optional['CycleType'] = None
+    days_in_billing_cycle: typing.Optional[int] = None
+    fees: typing.Optional[float] = None
+    interest: typing.Optional[float] = None
     min_payment_due: typing.Optional[float] = None
-    opening_balance: float
-    opening_date: str
-    past_due_amount: float
+    opening_balance: typing.Optional[float] = None
+    opening_date: typing.Optional[str] = None
+    past_due_amount: typing.Optional[float] = None
     payment_due_date: typing.Optional[str] = None
-    payments: float
+    payments: typing.Optional[float] = None
     program_migration_time: typing.Optional[str] = None
-    purchases: float
+    purchases: typing.Optional[float] = None
     remaining_min_payment_due: typing.Optional[float] = None
     remaining_statement_balance: typing.Optional[float] = None
     sda_closing_balance: typing.Optional[float] = None
     sda_opening_balance: typing.Optional[float] = None
-    token: str
+    token: typing.Optional[str] = None
 
 
 class StatementSummaryPage(pydantic.BaseModel):
-    count: int
-    data: list["StatementSummary"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['StatementSummary']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class StopOrderListResponse(pydantic.BaseModel):
-    count: int
-    data: list["StopOrderResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['StopOrderResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class StrongCustomerAuthenticationModel(pydantic.BaseModel):
-    acquirer_exemption: str
-    issuer_exemption: str
+    acquirer_exemption: typing.Optional[str] = None
+    issuer_exemption: typing.Optional[str] = None
 
 
 class SubstatusCreateReq(pydantic.BaseModel):
@@ -2801,32 +2801,32 @@ class SubstatusEvent(pydantic.BaseModel):
 
 
 class SubstatusEventResponseDetails(pydantic.BaseModel):
-    channel: str
+    channel: typing.Optional[str] = None
     created_by: typing.Optional[str] = None
-    created_time: str
-    effective_date: str
+    created_time: typing.Optional[str] = None
+    effective_date: typing.Optional[str] = None
     reason: typing.Optional[str] = None
-    state: str
+    state: typing.Optional[str] = None
 
 
 class SubstatusPage(pydantic.BaseModel):
-    count: int
-    data: list["SubstatusResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['SubstatusResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class SubstatusResponse(pydantic.BaseModel):
     attributes: typing.Optional[list[dict[str, typing.Any]]] = None
     created_time: typing.Optional[str] = None
     events: typing.Optional[list["SubstatusEventResponseDetails"]] = None
-    is_active: bool
-    resource_token: str
-    resource_type: str
-    state: str
-    substatus: str
-    token: str
+    is_active: typing.Optional[bool] = None
+    resource_token: typing.Optional[str] = None
+    resource_type: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    substatus: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     updated_time: typing.Optional[str] = None
 
 
@@ -2839,7 +2839,7 @@ class SubstatusUpdateReq(pydantic.BaseModel):
 
 
 class Success(pydantic.BaseModel):
-    success: bool
+    success: typing.Optional[bool] = None
 
 
 class SyncStatementAssetReq(pydantic.BaseModel):
@@ -2848,24 +2848,24 @@ class SyncStatementAssetReq(pydantic.BaseModel):
 
 
 class TransactionModelListResponse(pydantic.BaseModel):
-    count: int
-    data: list["TransactionModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['TransactionModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class UnauthorizedError(pydantic.BaseModel):
-    error_code: str
-    error_message: str
+    error_code: typing.Optional[str] = None
+    error_message: typing.Optional[str] = None
 
 
 class UserCardHolderListResponse(pydantic.BaseModel):
-    count: int
-    data: list["CardHolderModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['CardHolderModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class UserCardHolderUpdateModel(pydantic.BaseModel):
@@ -2905,11 +2905,11 @@ class UserCardHolderUpdateModel(pydantic.BaseModel):
 
 
 class UserTransitionListResponse(pydantic.BaseModel):
-    count: int
-    data: list["UserTransitionResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['UserTransitionResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class UserTransitionRequest(pydantic.BaseModel):
@@ -2927,15 +2927,15 @@ class UserTransitionRequest(pydantic.BaseModel):
 
 
 class UserTransitionResponse(pydantic.BaseModel):
-    channel: str
+    channel: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
     created_timestamp: typing.Optional[str] = None
     last_modified_time: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     reason: typing.Optional[str] = None
-    reason_code: str
-    status: str
-    token: str
+    reason_code: typing.Optional[str] = None
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
 
 
@@ -2947,10 +2947,10 @@ class UserValidationRequest(pydantic.BaseModel):
 
 
 class UserValidationResponse(pydantic.BaseModel):
-    birth_date: bool
-    phone: bool
-    random_name_line1_postfix: bool
-    ssn: bool
+    birth_date: typing.Optional[bool] = None
+    phone: typing.Optional[bool] = None
+    random_name_line1_postfix: typing.Optional[bool] = None
+    ssn: typing.Optional[bool] = None
 
 
 class ValidationsRequest(pydantic.BaseModel):
@@ -2958,52 +2958,52 @@ class ValidationsRequest(pydantic.BaseModel):
 
 
 class ValidationsResponse(pydantic.BaseModel):
-    user: "UserValidationResponse"
+    user: typing.Optional['UserValidationResponse'] = None
 
 
 class VelocityControlBalance(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    amount_limit: float
+    amount_limit: typing.Optional[float] = None
     association: typing.Optional["Association"] = None
-    currency_code: str
+    currency_code: typing.Optional[str] = None
     merchant_scope: typing.Optional["MerchantScope"] = None
     name: typing.Optional[str] = None
     token: typing.Optional[str] = None
     usage_limit: typing.Optional[int] = None
     velocity_window: typing.Optional["VelocityWindow"] = None
     velocity_window_start_day: typing.Optional[int] = None
-    available: dict[str, typing.Any]
+    available: typing.Optional[dict[str, typing.Any]] = None
 
 
 class VelocityControlBalanceListResponse(pydantic.BaseModel):
-    count: int
-    data: list["VelocityControlBalanceResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['VelocityControlBalanceResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class VelocityControlBalancePage(pydantic.BaseModel):
-    count: int
-    data: list["VelocityControlBalance"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['VelocityControlBalance']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class VelocityControlListResponse(pydantic.BaseModel):
-    count: int
-    data: list["VelocityControlResponse"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['VelocityControlResponse']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class VelocityControlResponse(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    amount_limit: float
+    amount_limit: typing.Optional[float] = None
     association: typing.Optional["Association"] = None
-    currency_code: str
+    currency_code: typing.Optional[str] = None
     merchant_scope: typing.Optional["MerchantScope"] = None
     name: typing.Optional[str] = None
     token: typing.Optional[str] = None
@@ -3017,15 +3017,15 @@ class VelocityWindow(str, enum.Enum):
 
 
 class WebhookEventResendContainerResponse(pydantic.BaseModel):
-    unused: str
+    unused: typing.Optional[str] = None
 
 
 class WebhookResponseModelListResponse(pydantic.BaseModel):
-    count: int
-    data: list["WebhookResponseModel"]
-    end_index: int
-    is_more: bool
-    start_index: int
+    count: typing.Optional[int] = None
+    data: typing.Optional[list['WebhookResponseModel']] = None
+    end_index: typing.Optional[int] = None
+    is_more: typing.Optional[bool] = None
+    start_index: typing.Optional[int] = None
 
 
 class WebhookUpdateCustomHeaderRequest(pydantic.BaseModel):
@@ -3033,27 +3033,27 @@ class WebhookUpdateCustomHeaderRequest(pydantic.BaseModel):
 
 
 class YearToDate(pydantic.BaseModel):
-    account_token: str
+    account_token: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
-    statement_token: str
+    statement_token: typing.Optional[str] = None
     token: typing.Optional[str] = None
-    total_fees: float
-    total_interest: float
+    total_fees: typing.Optional[float] = None
+    total_interest: typing.Optional[float] = None
 
 
 class AcceptedCountriesModel(pydantic.BaseModel):
-    country_codes: list[str]
+    country_codes: typing.Optional[list[str]] = None
     created_time: typing.Optional[str] = None
-    is_whitelist: bool
+    is_whitelist: typing.Optional[bool] = None
     last_modified_time: typing.Optional[str] = None
-    name: str
+    name: typing.Optional[str] = None
     token: typing.Optional[str] = None
 
 
 class AccessTokenResponse(pydantic.BaseModel):
     accesstoken_id: typing.Optional[str] = None
     application: typing.Optional["Application"] = None
-    expires: str
+    expires: typing.Optional[str] = None
     master_roles: typing.Optional[list[str]] = None
     one_time: typing.Optional[bool] = None
     token: typing.Optional[str] = None
@@ -3062,44 +3062,44 @@ class AccessTokenResponse(pydantic.BaseModel):
 
 
 class Account(pydantic.BaseModel):
-    email_address: str
-    id: str
-    score: str
+    email_address: typing.Optional[str] = None
+    id: typing.Optional[str] = None
+    score: typing.Optional[str] = None
 
 
 class AccountBalance(pydantic.BaseModel):
-    balances: dict[str, typing.Any]
-    default_currency_code: str
-    description: str
-    impacted_amount: float
-    last_updated_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    balances: typing.Optional[dict[str, typing.Any]] = None
+    default_currency_code: typing.Optional[str] = None
+    description: typing.Optional[str] = None
+    impacted_amount: typing.Optional[float] = None
+    last_updated_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AccountBalanceResponse(pydantic.BaseModel):
-    account_balance: "AccountBalance"
+    account_balance: typing.Optional['AccountBalance'] = None
 
 
 class AccountFunding(pydantic.BaseModel):
-    entry_device_type: str
-    funding_source: str
-    receiver_account_type: str
-    receiver_name: str
-    reference_id: str
-    screening_score: str
-    sender_account_number: str
-    sender_address: str
-    sender_city: str
-    sender_country: str
-    sender_date_of_birth: str
-    sender_name: str
-    sender_postal_code: str
-    sender_state: str
-    transaction_purpose: str
-    transaction_type: str
+    entry_device_type: typing.Optional[str] = None
+    funding_source: typing.Optional[str] = None
+    receiver_account_type: typing.Optional[str] = None
+    receiver_name: typing.Optional[str] = None
+    reference_id: typing.Optional[str] = None
+    screening_score: typing.Optional[str] = None
+    sender_account_number: typing.Optional[str] = None
+    sender_address: typing.Optional[str] = None
+    sender_city: typing.Optional[str] = None
+    sender_country: typing.Optional[str] = None
+    sender_date_of_birth: typing.Optional[str] = None
+    sender_name: typing.Optional[str] = None
+    sender_postal_code: typing.Optional[str] = None
+    sender_state: typing.Optional[str] = None
+    transaction_purpose: typing.Optional[str] = None
+    transaction_type: typing.Optional[str] = None
 
 
 class AccountHolderGroupConfig(pydantic.BaseModel):
@@ -3116,9 +3116,9 @@ class AccountHolderGroupRequest(pydantic.BaseModel):
 
 
 class AccountHolderGroupResponse(pydantic.BaseModel):
-    config: "AccountHolderGroupConfig"
-    name: str
-    token: str
+    config: typing.Optional['AccountHolderGroupConfig'] = None
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class AccountHolderGroupUpdateRequest(pydantic.BaseModel):
@@ -3127,26 +3127,26 @@ class AccountHolderGroupUpdateRequest(pydantic.BaseModel):
 
 
 class AccountNameVerificationModel(pydantic.BaseModel):
-    on_file: "AniInformation"
-    request: "AniInformation"
-    request_type: str
-    response: "Response"
+    on_file: typing.Optional['AniInformation'] = None
+    request: typing.Optional['AniInformation'] = None
+    request_type: typing.Optional[str] = None
+    response: typing.Optional['Response'] = None
 
 
 class AccountNameVerificationSource(pydantic.BaseModel):
-    first_name: str
-    last_name: str
-    middle_name: str
-    on_file: "AniInformation"
-    response: "Response"
+    first_name: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
+    middle_name: typing.Optional[str] = None
+    on_file: typing.Optional['AniInformation'] = None
+    response: typing.Optional['Response'] = None
 
 
 class AccountOwnerModel(pydantic.BaseModel):
-    country_of_birth: str
-    dob: str
-    email_address: str
-    nationality: str
-    occupation: str
+    country_of_birth: typing.Optional[str] = None
+    dob: typing.Optional[str] = None
+    email_address: typing.Optional[str] = None
+    nationality: typing.Optional[str] = None
+    occupation: typing.Optional[str] = None
 
 
 class AchModel(pydantic.BaseModel):
@@ -3178,20 +3178,20 @@ class AchPartnerRequestModel(pydantic.BaseModel):
 
 
 class AchResponseModel(pydantic.BaseModel):
-    account_suffix: str
-    account_type: str
-    active: bool
+    account_suffix: typing.Optional[str] = None
+    account_type: typing.Optional[str] = None
+    active: typing.Optional[bool] = None
     bank_name: typing.Optional[str] = None
     business_token: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     date_sent_for_verification: typing.Optional[str] = None
     date_verified: typing.Optional[str] = None
     is_default_account: typing.Optional[bool] = None
-    last_modified_time: str
-    name_on_account: str
+    last_modified_time: typing.Optional[str] = None
+    name_on_account: typing.Optional[str] = None
     partner: typing.Optional[str] = None
     partner_account_link_reference_token: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
     verification_notes: typing.Optional[str] = None
     verification_override: typing.Optional[bool] = None
@@ -3205,18 +3205,18 @@ class AchVerificationModel(pydantic.BaseModel):
 
 
 class Acquirer(pydantic.BaseModel):
-    city: str
-    country_code: str
-    institution_country: str
-    institution_id_code: str
-    merchant_street_address: str
-    name: str
-    network_international_id: str
-    postal_code: str
-    retrieval_reference_number: str
-    state: str
-    street_address: str
-    system_trace_audit_number: str
+    city: typing.Optional[str] = None
+    country_code: typing.Optional[str] = None
+    institution_country: typing.Optional[str] = None
+    institution_id_code: typing.Optional[str] = None
+    merchant_street_address: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    network_international_id: typing.Optional[str] = None
+    postal_code: typing.Optional[str] = None
+    retrieval_reference_number: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    street_address: typing.Optional[str] = None
+    system_trace_audit_number: typing.Optional[str] = None
 
 
 class ActivationActions(pydantic.BaseModel):
@@ -3225,28 +3225,28 @@ class ActivationActions(pydantic.BaseModel):
 
 
 class AddressVerification(pydantic.BaseModel):
-    name: str
-    postal_code: str
-    street_address: str
-    zip: str
+    name: typing.Optional[str] = None
+    postal_code: typing.Optional[str] = None
+    street_address: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class AddressVerificationModel(pydantic.BaseModel):
-    on_file: "AvsInformation"
-    request: "AvsInformation"
-    response: "Response"
+    on_file: typing.Optional['AvsInformation'] = None
+    request: typing.Optional['AvsInformation'] = None
+    response: typing.Optional['Response'] = None
 
 
 class AddressVerificationSource(pydantic.BaseModel):
-    on_file: "AvsInformation"
-    response: "Response"
+    on_file: typing.Optional['AvsInformation'] = None
+    response: typing.Optional['Response'] = None
 
 
 class AdsAliasInquiryDetails(pydantic.BaseModel):
-    alias_type: str = pydantic.Field(alias="aliasType")
-    alias_value: str = pydantic.Field(alias="aliasValue")
-    directories: list["AdsDirectoryObject"]
-    directories_names: list[str] = pydantic.Field(alias="directoriesNames")
+    alias_type: typing.Optional[str] = pydantic.Field(default=None, alias='aliasType')
+    alias_value: typing.Optional[str] = pydantic.Field(default=None, alias='aliasValue')
+    directories: typing.Optional[list['AdsDirectoryObject']] = None
+    directories_names: typing.Optional[list[str]] = pydantic.Field(default=None, alias='directoriesNames')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3271,14 +3271,14 @@ class AdsAliasInquiryRequest(pydantic.BaseModel):
 
 class AdsAliasInquiryResponse(pydantic.BaseModel):
     details: typing.Optional[list["AdsAliasInquiryDetails"]] = None
-    summary: "AdsAliasInquirySummary"
+    summary: typing.Optional['AdsAliasInquirySummary'] = None
 
 
 class AdsAliasInquirySummary(pydantic.BaseModel):
-    aliases_found: int = pydantic.Field(alias="aliasesFound")
-    aliases_not_found: int = pydantic.Field(alias="aliasesNotFound")
-    aliases_repeated: int = pydantic.Field(alias="aliasesRepeated")
-    aliases_total: int = pydantic.Field(alias="aliasesTotal")
+    aliases_found: typing.Optional[int] = pydantic.Field(default=None, alias='aliasesFound')
+    aliases_not_found: typing.Optional[int] = pydantic.Field(default=None, alias='aliasesNotFound')
+    aliases_repeated: typing.Optional[int] = pydantic.Field(default=None, alias='aliasesRepeated')
+    aliases_total: typing.Optional[int] = pydantic.Field(default=None, alias='aliasesTotal')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3311,40 +3311,40 @@ class AdsAliasResolveResponse(pydantic.BaseModel):
     payment_credentials: typing.Optional[list["AdsCardResponse"]] = pydantic.Field(
         default=None, alias="paymentCredentials"
     )
-    profile: "AdsProfile"
+    profile: typing.Optional['AdsProfile'] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsAliasResponse(pydantic.BaseModel):
-    alias_type: str = pydantic.Field(alias="aliasType")
-    alias_value: str = pydantic.Field(alias="aliasValue")
-    consent: "AdsConsent"
-    created_on: str = pydantic.Field(alias="createdOn")
-    identification: "AdsIdentification"
-    last_modified_on: str = pydantic.Field(alias="lastModifiedOn")
-    profile: "AdsProfile"
-    status: str
+    alias_type: typing.Optional[str] = pydantic.Field(default=None, alias='aliasType')
+    alias_value: typing.Optional[str] = pydantic.Field(default=None, alias='aliasValue')
+    consent: typing.Optional['AdsConsent'] = None
+    created_on: typing.Optional[str] = pydantic.Field(default=None, alias='createdOn')
+    identification: typing.Optional['AdsIdentification'] = None
+    last_modified_on: typing.Optional[str] = pydantic.Field(default=None, alias='lastModifiedOn')
+    profile: typing.Optional['AdsProfile'] = None
+    status: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsAliasResponseYaml(pydantic.BaseModel):
-    alias_type: str = pydantic.Field(alias="aliasType")
-    alias_value: str = pydantic.Field(alias="aliasValue")
-    consent: "AdsConsent"
-    created_on: str = pydantic.Field(alias="createdOn")
-    identification: "AdsIdentification"
-    last_modified_on: str = pydantic.Field(alias="lastModifiedOn")
-    profile: "AdsProfile"
-    status: str
+    alias_type: typing.Optional[str] = pydantic.Field(default=None, alias='aliasType')
+    alias_value: typing.Optional[str] = pydantic.Field(default=None, alias='aliasValue')
+    consent: typing.Optional['AdsConsent'] = None
+    created_on: typing.Optional[str] = pydantic.Field(default=None, alias='createdOn')
+    identification: typing.Optional['AdsIdentification'] = None
+    last_modified_on: typing.Optional[str] = pydantic.Field(default=None, alias='lastModifiedOn')
+    profile: typing.Optional['AdsProfile'] = None
+    status: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsAssociatedIds(pydantic.BaseModel):
-    id: str
-    type_: str = pydantic.Field(alias="type")
+    id: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3388,11 +3388,11 @@ class AdsCardDetailsRequest(pydantic.BaseModel):
 
 
 class AdsCardResponse(pydantic.BaseModel):
-    account_number: str = pydantic.Field(alias="accountNumber")
+    account_number: typing.Optional[str] = pydantic.Field(default=None, alias='accountNumber')
     account_number_type: typing.Optional[str] = pydantic.Field(
         default=None, alias="accountNumberType"
     )
-    billing_address: "AdsBillingAddress" = pydantic.Field(alias="billingAddress")
+    billing_address: typing.Optional['AdsBillingAddress'] = pydantic.Field(default=None, alias='billingAddress')
     card_type: typing.Optional[str] = pydantic.Field(default=None, alias="cardType")
     created_on: typing.Optional[str] = pydantic.Field(default=None, alias="createdOn")
     currency_code: typing.Optional[str] = pydantic.Field(
@@ -3417,17 +3417,17 @@ class AdsCardResponse(pydantic.BaseModel):
         default=None, alias="preferredFor"
     )
     status: typing.Optional[str] = None
-    type_: str = pydantic.Field(alias="type")
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsCardResponseYaml(pydantic.BaseModel):
-    account_number: str = pydantic.Field(alias="accountNumber")
+    account_number: typing.Optional[str] = pydantic.Field(default=None, alias='accountNumber')
     account_number_type: typing.Optional[str] = pydantic.Field(
         default=None, alias="accountNumberType"
     )
-    billing_address: "AdsBillingAddress" = pydantic.Field(alias="billingAddress")
+    billing_address: typing.Optional['AdsBillingAddress'] = pydantic.Field(default=None, alias='billingAddress')
     card_type: typing.Optional[str] = pydantic.Field(default=None, alias="cardType")
     created_on: typing.Optional[str] = pydantic.Field(default=None, alias="createdOn")
     currency_code: typing.Optional[str] = pydantic.Field(
@@ -3452,23 +3452,19 @@ class AdsCardResponseYaml(pydantic.BaseModel):
         default=None, alias="preferredFor"
     )
     status: typing.Optional[str] = None
-    type_: str = pydantic.Field(alias="type")
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsCardsResponse(pydantic.BaseModel):
-    get_payment_credentials_response: list["AdsCardResponse"] = pydantic.Field(
-        alias="GetPaymentCredentialsResponse"
-    )
+    get_payment_credentials_response: typing.Optional[list['AdsCardResponse']] = pydantic.Field(default=None, alias='GetPaymentCredentialsResponse')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsCardsResponseYaml(pydantic.BaseModel):
-    get_payment_credentials_response: list["AdsCardResponse"] = pydantic.Field(
-        alias="GetPaymentCredentialsResponse"
-    )
+    get_payment_credentials_response: typing.Optional[list['AdsCardResponse']] = pydantic.Field(default=None, alias='GetPaymentCredentialsResponse')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3493,7 +3489,7 @@ class AdsContactInfo(pydantic.BaseModel):
 
 
 class AdsCreateAdditionalAliasResponse(pydantic.BaseModel):
-    id: str
+    id: typing.Optional[str] = None
 
 
 class AdsCreateAdditionalAliasesRequest(pydantic.BaseModel):
@@ -3517,7 +3513,7 @@ class AdsCreateAliasRequest(pydantic.BaseModel):
 
 class AdsCreateAliasResponse(pydantic.BaseModel):
     external_id: typing.Optional[str] = pydantic.Field(default=None, alias="externalId")
-    id: str
+    id: typing.Optional[str] = None
     payment_credentials: typing.Optional[list["AdsPaymentCredentialsResponse"]] = (
         pydantic.Field(default=None, alias="paymentCredentials")
     )
@@ -3527,8 +3523,8 @@ class AdsCreateAliasResponse(pydantic.BaseModel):
 
 class AdsCreateCardDetailsResponse(pydantic.BaseModel):
     external_id: typing.Optional[str] = pydantic.Field(default=None, alias="externalId")
-    id: str
-    type_: str = pydantic.Field(alias="type")
+    id: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3542,15 +3538,15 @@ class AdsCreateReportRequest(pydantic.BaseModel):
 
 
 class AdsDirectoryObject(pydantic.BaseModel):
-    directory_name: str = pydantic.Field(alias="directoryName")
-    entities: list["AdsEntity"]
+    directory_name: typing.Optional[str] = pydantic.Field(default=None, alias='directoryName')
+    entities: typing.Optional[list['AdsEntity']] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsEntity(pydantic.BaseModel):
-    id: str
-    preferred_for: list["AdsPreferredFor"] = pydantic.Field(alias="preferredFor")
+    id: typing.Optional[str] = None
+    preferred_for: typing.Optional[list['AdsPreferredFor']] = pydantic.Field(default=None, alias='preferredFor')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3563,21 +3559,21 @@ class AdsGetByExternalIdRequest(pydantic.BaseModel):
 
 
 class AdsGetByExternalIdResponse(pydantic.BaseModel):
-    associated_ids: list["AdsAssociatedIds"] = pydantic.Field(alias="associatedIds")
+    associated_ids: typing.Optional[list['AdsAssociatedIds']] = pydantic.Field(default=None, alias='associatedIds')
     id: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsGetReportStatusResponse(pydantic.BaseModel):
-    creation_date_time: str = pydantic.Field(alias="creationDateTime")
-    data_classification: str = pydantic.Field(alias="dataClassification")
-    expiration_date_time: str = pydantic.Field(alias="expirationDateTime")
-    file_ids: list[str] = pydantic.Field(alias="fileIds")
-    format: str
-    id: str
-    report_type: str = pydantic.Field(alias="reportType")
-    status: str
+    creation_date_time: typing.Optional[str] = pydantic.Field(default=None, alias='creationDateTime')
+    data_classification: typing.Optional[str] = pydantic.Field(default=None, alias='dataClassification')
+    expiration_date_time: typing.Optional[str] = pydantic.Field(default=None, alias='expirationDateTime')
+    file_ids: typing.Optional[list[str]] = pydantic.Field(default=None, alias='fileIds')
+    format: typing.Optional[str] = None
+    id: typing.Optional[str] = None
+    report_type: typing.Optional[str] = pydantic.Field(default=None, alias='reportType')
+    status: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3594,15 +3590,15 @@ class AdsIdentification(pydantic.BaseModel):
 
 class AdsPaymentCredentialsResponse(pydantic.BaseModel):
     external_id: typing.Optional[str] = pydantic.Field(default=None, alias="externalId")
-    id: str
-    type_: str = pydantic.Field(alias="type")
+    id: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class AdsPreferredFor(pydantic.BaseModel):
     date: typing.Optional[str] = None
-    type_: str = pydantic.Field(alias="type")
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3634,11 +3630,11 @@ class AdsProfile(pydantic.BaseModel):
 
 
 class AdsReportFileResponse(pydantic.BaseModel):
-    operation_type: str = pydantic.Field(alias="operationType")
-    operations_count: int = pydantic.Field(alias="operationsCount")
-    originator_actor_id: str = pydantic.Field(alias="originatorActorId")
-    program_id: str = pydantic.Field(alias="programId")
-    status_code: int = pydantic.Field(alias="statusCode")
+    operation_type: typing.Optional[str] = pydantic.Field(default=None, alias='operationType')
+    operations_count: typing.Optional[int] = pydantic.Field(default=None, alias='operationsCount')
+    originator_actor_id: typing.Optional[str] = pydantic.Field(default=None, alias='originatorActorId')
+    program_id: typing.Optional[str] = pydantic.Field(default=None, alias='programId')
+    status_code: typing.Optional[int] = pydantic.Field(default=None, alias='statusCode')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3678,31 +3674,31 @@ class AdsVerificationDetails(pydantic.BaseModel):
 
 
 class Airline(pydantic.BaseModel):
-    depart_date: str
-    origination_city: str
-    passenger_name: str
+    depart_date: typing.Optional[str] = None
+    origination_city: typing.Optional[str] = None
+    passenger_name: typing.Optional[str] = None
 
 
 class AndroidPushTokenizeRequestData(pydantic.BaseModel):
-    display_name: str
-    last_digits: str
-    network: str
-    opaque_payment_card: str
-    token_service_provider: str
-    user_address: "AndroidPushTokenRequestAddress"
+    display_name: typing.Optional[str] = None
+    last_digits: typing.Optional[str] = None
+    network: typing.Optional[str] = None
+    opaque_payment_card: typing.Optional[str] = None
+    token_service_provider: typing.Optional[str] = None
+    user_address: typing.Optional['AndroidPushTokenRequestAddress'] = None
 
 
 class AniInformation(pydantic.BaseModel):
-    card_name: str
-    first_name: str
-    last_name: str
-    middle_name: str
+    card_name: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    last_name: typing.Optional[str] = None
+    middle_name: typing.Optional[str] = None
 
 
 class AtcInformation(pydantic.BaseModel):
-    atc_discrepancy_indicator: str
-    atc_discrepancy_value: float
-    atc_value: float
+    atc_discrepancy_indicator: typing.Optional[str] = None
+    atc_discrepancy_value: typing.Optional[float] = None
+    atc_value: typing.Optional[float] = None
 
 
 class AuthControlExemptMidsRequest(pydantic.BaseModel):
@@ -3723,7 +3719,7 @@ class AuthControlExemptMidsResponse(pydantic.BaseModel):
     last_updated: typing.Optional[str] = None
     merchant_group_token: typing.Optional[str] = None
     mid: typing.Optional[str] = None
-    name: str
+    name: typing.Optional[str] = None
     start_time: typing.Optional[str] = None
     token: typing.Optional[str] = None
 
@@ -3754,7 +3750,7 @@ class AuthControlResponse(pydantic.BaseModel):
     association: typing.Optional["SpendControlAssociation"] = None
     end_time: typing.Optional[str] = None
     merchant_scope: typing.Optional["AuthControlMerchantScope"] = None
-    name: str
+    name: typing.Optional[str] = None
     start_time: typing.Optional[str] = None
     token: typing.Optional[str] = None
 
@@ -3795,12 +3791,12 @@ class AuthorizationAdviceModel(pydantic.BaseModel):
 
 
 class AutoCommandoModeProgramFundingSourceResponse(pydantic.BaseModel):
-    account: str
+    account: typing.Optional[str] = None
     active: typing.Optional[bool] = None
-    created_time: str
-    last_modified_time: str
-    name: str
-    token: str
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class AutoReloadAssociation(pydantic.BaseModel):
@@ -3823,12 +3819,12 @@ class AutoReloadModel(pydantic.BaseModel):
 class AutoReloadResponseModel(pydantic.BaseModel):
     active: typing.Optional[bool] = None
     association: typing.Optional["AutoReloadAssociation"] = None
-    created_time: str
-    currency_code: str
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional[str] = None
     funding_source_address_token: typing.Optional[str] = None
     funding_source_token: typing.Optional[str] = None
-    last_modified_time: str
-    order_scope: "OrderScope"
+    last_modified_time: typing.Optional[str] = None
+    order_scope: typing.Optional['OrderScope'] = None
     token: typing.Optional[str] = None
 
 
@@ -3843,9 +3839,9 @@ class AutoReloadUpdateModel(pydantic.BaseModel):
 
 
 class Available(pydantic.BaseModel):
-    amount: float
+    amount: typing.Optional[float] = None
     days_remaining: typing.Optional[int] = None
-    uses: int
+    uses: typing.Optional[int] = None
 
 
 class AvsControlOptions(pydantic.BaseModel):
@@ -3860,9 +3856,9 @@ class AvsControls(pydantic.BaseModel):
 
 
 class AvsInformation(pydantic.BaseModel):
-    postal_code: str
-    street_address: str
-    zip: str
+    postal_code: typing.Optional[str] = None
+    street_address: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class BalanceInquiryRequestModel(pydantic.BaseModel):
@@ -3877,21 +3873,21 @@ class BalanceInquiryRequestModel(pydantic.BaseModel):
 
 
 class BankAccountFundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
-    account_suffix: str
-    account_type: str
+    account_suffix: typing.Optional[str] = None
+    account_type: typing.Optional[str] = None
     business_token: typing.Optional[str] = None
-    name_on_account: str
-    routing_number: str
+    name_on_account: typing.Optional[str] = None
+    routing_number: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
-    verification_status: str
+    verification_status: typing.Optional[str] = None
 
 
 class BankTransferRequestModel(pydantic.BaseModel):
@@ -3911,13 +3907,13 @@ class BankTransferRequestModel(pydantic.BaseModel):
 
 
 class BankTransferResponseModel(pydantic.BaseModel):
-    amount: float
+    amount: typing.Optional[float] = None
     batch_number: typing.Optional[str] = None
     channel: typing.Optional[str] = None
     created_by: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
     currency_code: typing.Optional[str] = None
-    funding_source_token: str
+    funding_source_token: typing.Optional[str] = None
     is_early_funded: typing.Optional[bool] = None
     last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
@@ -3929,7 +3925,7 @@ class BankTransferResponseModel(pydantic.BaseModel):
     token: typing.Optional[str] = None
     transfer_speed: typing.Optional[str] = None
     transitions: typing.Optional[list["BankTransferTransitionResponseModel"]] = None
-    type_: str = pydantic.Field(alias="type")
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -3950,9 +3946,9 @@ class BankTransferTransitionRequestModel(pydantic.BaseModel):
 
 class BankTransferTransitionResponseModel(pydantic.BaseModel):
     amount: typing.Optional[float] = None
-    bank_transfer_token: str
+    bank_transfer_token: typing.Optional[str] = None
     batch_number: typing.Optional[str] = None
-    channel: str
+    channel: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
     effective_date: typing.Optional[str] = None
     last_modified_time: typing.Optional[str] = None
@@ -3961,7 +3957,7 @@ class BankTransferTransitionResponseModel(pydantic.BaseModel):
     return_code: typing.Optional[str] = None
     return_reason: typing.Optional[str] = None
     reversal_after_45_days: typing.Optional[bool] = None
-    status: str
+    status: typing.Optional[str] = None
     token: typing.Optional[str] = None
     transaction_jit_token: typing.Optional[str] = None
     transaction_token: typing.Optional[str] = None
@@ -3980,19 +3976,19 @@ class BaseAchRequestModel(pydantic.BaseModel):
 
 
 class BaseAchResponseModel(pydantic.BaseModel):
-    account_suffix: str
-    account_type: str
-    active: bool
+    account_suffix: typing.Optional[str] = None
+    account_type: typing.Optional[str] = None
+    active: typing.Optional[bool] = None
     bank_name: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     date_sent_for_verification: typing.Optional[str] = None
     date_verified: typing.Optional[str] = None
     is_default_account: typing.Optional[bool] = None
-    last_modified_time: str
-    name_on_account: str
+    last_modified_time: typing.Optional[str] = None
+    name_on_account: typing.Optional[str] = None
     partner: typing.Optional[str] = None
     partner_account_link_reference_token: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
     verification_notes: typing.Optional[str] = None
     verification_override: typing.Optional[bool] = None
     verification_status: typing.Optional[str] = None
@@ -4015,19 +4011,19 @@ class BeneficialOwnerRequest(pydantic.BaseModel):
 
 
 class BeneficialOwnerResponse(pydantic.BaseModel):
-    birth_place: str
-    email: str
-    first_name: str
-    getdob: str
-    home: "AddressResponseModel"
-    identifications: list["IdentificationResponseModel"]
-    last_name: str
-    middle_name: str
-    nationality: str
-    ownership_percentage: str
-    phone: str
-    ssn: str
-    title: str
+    birth_place: typing.Optional[str] = None
+    email: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    getdob: typing.Optional[str] = None
+    home: typing.Optional['AddressResponseModel'] = None
+    identifications: typing.Optional[list['IdentificationResponseModel']] = None
+    last_name: typing.Optional[str] = None
+    middle_name: typing.Optional[str] = None
+    nationality: typing.Optional[str] = None
+    ownership_percentage: typing.Optional[str] = None
+    phone: typing.Optional[str] = None
+    ssn: typing.Optional[str] = None
+    title: typing.Optional[str] = None
 
 
 class BulkIssuanceRequest(pydantic.BaseModel):
@@ -4043,14 +4039,14 @@ class BulkIssuanceRequest(pydantic.BaseModel):
 
 
 class BulkIssuanceResponse(pydantic.BaseModel):
-    card_allocation: int
+    card_allocation: typing.Optional[int] = None
     card_fulfillment_time: typing.Optional[str] = None
-    card_product_token: str
+    card_product_token: typing.Optional[str] = None
     cards_processed: typing.Optional[int] = None
     created_time: typing.Optional[str] = None
     expedite: typing.Optional[bool] = None
     expiration_offset: typing.Optional["ExpirationOffset"] = None
-    fulfillment: "FulfillmentResponse"
+    fulfillment: typing.Optional['FulfillmentResponse'] = None
     name_line1_end_index: typing.Optional[int] = None
     name_line1_start_index: typing.Optional[int] = None
     name_line_1_numeric_postfix: typing.Optional[bool] = None
@@ -4058,7 +4054,7 @@ class BulkIssuanceResponse(pydantic.BaseModel):
     provider_ship_date: typing.Optional[str] = None
     provider_shipping_method: typing.Optional[str] = None
     provider_tracking_number: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
     user_association: typing.Optional["UserAssociation"] = None
 
 
@@ -4077,7 +4073,7 @@ class BusinessCardHolderResponse(pydantic.BaseModel):
     business_name_dba: typing.Optional[str] = None
     business_name_legal: typing.Optional[str] = None
     business_type: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     date_established: typing.Optional[str] = None
     duns_number: typing.Optional[str] = None
     general_business_description: typing.Optional[str] = None
@@ -4087,7 +4083,7 @@ class BusinessCardHolderResponse(pydantic.BaseModel):
     incorporation: typing.Optional["BusinessIncorporationResponse"] = None
     international_office_locations: typing.Optional[str] = None
     ip_address: typing.Optional[str] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     notes: typing.Optional[str] = None
     office_location: typing.Optional["AddressResponseModel"] = None
@@ -4194,11 +4190,11 @@ class BusinessDirectorResponseModel(pydantic.BaseModel):
     active: typing.Optional[bool] = None
     address: typing.Optional["AddressResponseModel"] = None
     birth_date: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     email: typing.Optional[str] = None
     first_name: typing.Optional[str] = None
     identifications: typing.Optional[list["IdentificationResponseModel"]] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     last_name: typing.Optional[str] = None
     middle_name: typing.Optional[str] = None
     nationality: typing.Optional[str] = None
@@ -4219,17 +4215,17 @@ class BusinessIncorporation(pydantic.BaseModel):
 
 
 class BusinessIncorporationResponse(pydantic.BaseModel):
-    address_registered_under: "AddressResponseModel"
-    incorporation_type: str
-    is_public: bool
-    is_regulated_entity: bool
-    name_registered_under: str
-    state_of_incorporation: str
-    stock_symbol: str
+    address_registered_under: typing.Optional['AddressResponseModel'] = None
+    incorporation_type: typing.Optional[str] = None
+    is_public: typing.Optional[bool] = None
+    is_regulated_entity: typing.Optional[bool] = None
+    name_registered_under: typing.Optional[str] = None
+    state_of_incorporation: typing.Optional[str] = None
+    stock_symbol: typing.Optional[str] = None
 
 
 class BusinessMetadata(pydantic.BaseModel):
-    metadata: dict[str, typing.Any]
+    metadata: typing.Optional[dict[str, typing.Any]] = None
 
 
 class BusinessProprietor(pydantic.BaseModel):
@@ -4249,19 +4245,19 @@ class BusinessProprietor(pydantic.BaseModel):
 
 
 class BusinessProprietorResponse(pydantic.BaseModel):
-    alternative_names: str
-    birth_place: str
-    dob: str
-    email: str
-    first_name: str
-    home: "AddressResponseModel"
-    identifications: list["IdentificationResponseModel"]
-    last_name: str
-    middle_name: str
-    nationality: str
-    phone: str
-    ssn: str
-    title: str
+    alternative_names: typing.Optional[str] = None
+    birth_place: typing.Optional[str] = None
+    dob: typing.Optional[str] = None
+    email: typing.Optional[str] = None
+    first_name: typing.Optional[str] = None
+    home: typing.Optional['AddressResponseModel'] = None
+    identifications: typing.Optional[list['IdentificationResponseModel']] = None
+    last_name: typing.Optional[str] = None
+    middle_name: typing.Optional[str] = None
+    nationality: typing.Optional[str] = None
+    phone: typing.Optional[str] = None
+    ssn: typing.Optional[str] = None
+    title: typing.Optional[str] = None
 
 
 class CardAcceptorModel(pydantic.BaseModel):
@@ -4363,7 +4359,7 @@ class CardLifeCycle(pydantic.BaseModel):
 
 
 class CardMetadata(pydantic.BaseModel):
-    metadata: dict[str, typing.Any]
+    metadata: typing.Optional[dict[str, typing.Any]] = None
 
 
 class CardOptions(pydantic.BaseModel):
@@ -4421,11 +4417,11 @@ class CardProductRequest(pydantic.BaseModel):
 class CardProductResponse(pydantic.BaseModel):
     active: typing.Optional[bool] = None
     config: typing.Optional["CardProductConfig"] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     end_date: typing.Optional[str] = None
-    last_modified_time: str
-    name: str
-    start_date: str
+    last_modified_time: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    start_date: typing.Optional[str] = None
     token: typing.Optional[str] = None
 
 
@@ -4459,49 +4455,49 @@ class CardResponse(pydantic.BaseModel):
     field_3csc: typing.Optional[str] = pydantic.Field(default=None, alias="3csc")
     account_tokens: typing.Optional[list[str]] = None
     activation_actions: typing.Optional["ActivationActions"] = None
-    barcode: str
+    barcode: typing.Optional[str] = None
     bulk_issuance_token: typing.Optional[str] = None
-    card_product_token: str
+    card_product_token: typing.Optional[str] = None
     chip_cvv_contactless_number: typing.Optional[str] = None
     chip_cvv_number: typing.Optional[str] = None
     contactless_exemption_counter: typing.Optional[int] = None
     contactless_exemption_total_amount: typing.Optional[float] = None
     contactless_exemption_transaction_currency: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     cvv_number: typing.Optional[str] = None
     expedite: typing.Optional[bool] = None
-    expiration: str
-    expiration_time: str
+    expiration: typing.Optional[str] = None
+    expiration_time: typing.Optional[str] = None
     fulfillment: typing.Optional["CardFulfillmentResponse"] = None
-    fulfillment_status: str
+    fulfillment_status: typing.Optional[str] = None
     instrument_type: typing.Optional[str] = None
-    last_four: str
-    last_modified_time: str
+    last_four: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     new_pan_from_card_token: typing.Optional[str] = None
-    pan: str
-    pin_is_set: bool
+    pan: typing.Optional[str] = None
+    pin_is_set: typing.Optional[bool] = None
     reissue_pan_from_card_token: typing.Optional[str] = None
-    state: str
-    state_reason: str
-    token: str
+    state: typing.Optional[str] = None
+    state_reason: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     translate_pin_from_card_token: typing.Optional[str] = None
     user: typing.Optional["UserCardHolderResponse"] = None
-    user_token: str
+    user_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class CardSecurityCodeVerification(pydantic.BaseModel):
-    response: "Response"
-    type_: str = pydantic.Field(alias="type")
+    response: typing.Optional['Response'] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class CardSwapHash(pydantic.BaseModel):
-    new_card_token: str
-    previous_card_token: str
+    new_card_token: typing.Optional[str] = None
+    previous_card_token: typing.Optional[str] = None
 
 
 class CardTransitionRequest(pydantic.BaseModel):
@@ -4516,31 +4512,31 @@ class CardTransitionRequest(pydantic.BaseModel):
 
 
 class CardTransitionResponse(pydantic.BaseModel):
-    barcode: str
+    barcode: typing.Optional[str] = None
     bulk_issuance_token: typing.Optional[str] = None
     card: typing.Optional["CardMetadata"] = None
-    card_product_token: str
-    card_token: str
-    channel: str
+    card_product_token: typing.Optional[str] = None
+    card_token: typing.Optional[str] = None
+    channel: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
     created_timestamp: typing.Optional[str] = None
     expedite: typing.Optional[bool] = None
-    expiration: str
-    expiration_time: str
+    expiration: typing.Optional[str] = None
+    expiration_time: typing.Optional[str] = None
     fulfillment: typing.Optional["CardFulfillmentRequest"] = None
-    fulfillment_status: str
-    last_four: str
+    fulfillment_status: typing.Optional[str] = None
+    last_four: typing.Optional[str] = None
     new_pan_from_card_token: typing.Optional[str] = None
-    pan: str
-    pin_is_set: bool
+    pan: typing.Optional[str] = None
+    pin_is_set: typing.Optional[bool] = None
     reason: typing.Optional[str] = None
     reason_code: typing.Optional[str] = None
     reissue_pan_from_card_token: typing.Optional[str] = None
-    state: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
     user: typing.Optional["CardholderMetadata"] = None
-    user_token: str
+    user_token: typing.Optional[str] = None
     validations: typing.Optional["ValidationsResponse"] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
@@ -4555,39 +4551,39 @@ class CardUpdateRequest(pydantic.BaseModel):
 
 
 class CardholderAuthenticationData(pydantic.BaseModel):
-    acquirer_exemption: list[str]
-    authentication_method: str
-    authentication_status: str
-    cavv_authentication_amount: str
-    electronic_commerce_indicator: str
-    issuer_exemption: str
-    raw_cavv_data: str
-    three_ds_data_quality: str
-    three_ds_message_version: str
-    three_ds_reference_id: str
-    verification_result: str
-    verification_value_created_by: str
+    acquirer_exemption: typing.Optional[list[str]] = None
+    authentication_method: typing.Optional[str] = None
+    authentication_status: typing.Optional[str] = None
+    cavv_authentication_amount: typing.Optional[str] = None
+    electronic_commerce_indicator: typing.Optional[str] = None
+    issuer_exemption: typing.Optional[str] = None
+    raw_cavv_data: typing.Optional[str] = None
+    three_ds_data_quality: typing.Optional[str] = None
+    three_ds_message_version: typing.Optional[str] = None
+    three_ds_reference_id: typing.Optional[str] = None
+    verification_result: typing.Optional[str] = None
+    verification_value_created_by: typing.Optional[str] = None
 
 
 class CardholderBalance(pydantic.BaseModel):
-    available_balance: float
-    balances: dict[str, typing.Any]
+    available_balance: typing.Optional[float] = None
+    balances: typing.Optional[dict[str, typing.Any]] = None
     cached_balance: typing.Optional[float] = None
-    credit_balance: float
-    currency_code: str
+    credit_balance: typing.Optional[float] = None
+    currency_code: typing.Optional[str] = None
     impacted_amount: typing.Optional[float] = None
-    last_updated_time: str
-    ledger_balance: float
-    pending_credits: float
+    last_updated_time: typing.Optional[str] = None
+    ledger_balance: typing.Optional[float] = None
+    pending_credits: typing.Optional[float] = None
 
 
 class CardholderBalances(pydantic.BaseModel):
-    gpa: "CardholderBalance"
-    links: list["Link"]
+    gpa: typing.Optional['CardholderBalance'] = None
+    links: typing.Optional[list['Link']] = None
 
 
 class CardholderMetadata(pydantic.BaseModel):
-    metadata: dict[str, typing.Any]
+    metadata: typing.Optional[dict[str, typing.Any]] = None
 
 
 class CardholderNoteRequestModel(pydantic.BaseModel):
@@ -4599,10 +4595,10 @@ class CardholderNoteRequestModel(pydantic.BaseModel):
 
 
 class CardholderNoteResponseModel(pydantic.BaseModel):
-    created_by: str
+    created_by: typing.Optional[str] = None
     created_by_user_role: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
-    description: str
+    description: typing.Optional[str] = None
     last_modified_time: typing.Optional[str] = None
     private: typing.Optional[bool] = None
     token: typing.Optional[str] = None
@@ -4613,8 +4609,8 @@ class CardholderNoteUpdateRequestModel(pydantic.BaseModel):
 
 
 class CardholderVerification(pydantic.BaseModel):
-    result: str
-    verification_method: str
+    result: typing.Optional[str] = None
+    verification_method: typing.Optional[str] = None
 
 
 class Carrier(pydantic.BaseModel):
@@ -4632,16 +4628,16 @@ class ChargebackAllocationAckRequest(pydantic.BaseModel):
 
 
 class ChargebackFundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
-    credit: bool
-    name: str
+    credit: typing.Optional[bool] = None
+    name: typing.Optional[str] = None
 
 
 class ChargebackRequest(pydantic.BaseModel):
@@ -4660,19 +4656,19 @@ class ChargebackRequest(pydantic.BaseModel):
 
 
 class ChargebackResponse(pydantic.BaseModel):
-    amount: float
-    channel: str
-    created_time: str
-    credit_user: bool
+    amount: typing.Optional[float] = None
+    channel: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    credit_user: typing.Optional[bool] = None
     currency_code: typing.Optional[str] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
-    network: str
+    network: typing.Optional[str] = None
     network_case_id: typing.Optional[str] = None
     reason_code: typing.Optional[str] = None
-    state: str
-    token: str
-    transaction_token: str
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
 
 
 class ChargebackTransitionRequest(pydantic.BaseModel):
@@ -4689,16 +4685,16 @@ class ChargebackTransitionRequest(pydantic.BaseModel):
 
 class ChargebackTransitionResponse(pydantic.BaseModel):
     amount: typing.Optional[float] = None
-    channel: str
-    chargeback_token: str
-    created_time: str
-    last_modified_time: str
-    previous_state: str
+    channel: typing.Optional[str] = None
+    chargeback_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    previous_state: typing.Optional[str] = None
     reason: typing.Optional[str] = None
-    state: str
-    token: str
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     transaction_token: typing.Optional[str] = None
-    type_: str = pydantic.Field(alias="type")
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -4708,8 +4704,8 @@ class ClearingAndSettlement(pydantic.BaseModel):
 
 
 class ClickToPayCheckEligibilityResponse(pydantic.BaseModel):
-    image_assets: list["MediaContent"]
-    is_eligible: bool
+    image_assets: typing.Optional[list['MediaContent']] = None
+    is_eligible: typing.Optional[bool] = None
 
 
 class ClickToPayEnrollRequest(pydantic.BaseModel):
@@ -4737,13 +4733,13 @@ class ClickToPayEnrollRequestUserMobileNumber(pydantic.BaseModel):
 
 
 class ClickToPayEnrollResponse(pydantic.BaseModel):
-    token: str
+    token: typing.Optional[str] = None
 
 
 class ClickToPayStatusResponse(pydantic.BaseModel):
-    status: str
-    token: str
-    token_reference_id: str
+    status: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    token_reference_id: typing.Optional[str] = None
 
 
 class ClientAccessTokenRequest(pydantic.BaseModel):
@@ -4752,33 +4748,33 @@ class ClientAccessTokenRequest(pydantic.BaseModel):
 
 
 class ClientAccessTokenResponse(pydantic.BaseModel):
-    application: "Application"
-    card_token: str
-    created: str
-    expires: str
-    token: str
+    application: typing.Optional['Application'] = None
+    card_token: typing.Optional[str] = None
+    created: typing.Optional[str] = None
+    expires: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class CommandoModeEnables(pydantic.BaseModel):
     auth_controls: typing.Optional[list[str]] = None
     ignore_card_suspended_state: typing.Optional[bool] = None
-    program_funding_source: str
+    program_funding_source: typing.Optional[str] = None
     use_cache_balance: typing.Optional[bool] = None
     velocity_controls: typing.Optional[list[str]] = None
 
 
 class CommandoModeNestedTransition(pydantic.BaseModel):
-    channel: str
-    commando_enabled: bool
+    channel: typing.Optional[str] = None
+    commando_enabled: typing.Optional[bool] = None
     reason: typing.Optional[str] = None
     username: typing.Optional[str] = None
 
 
 class CommandoModeResponse(pydantic.BaseModel):
     commando_mode_enables: typing.Optional["CommandoModeEnables"] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     current_state: typing.Optional["CommandoModeNestedTransition"] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     program_gateway_funding_source_token: typing.Optional[str] = None
     real_time_standin_criteria: typing.Optional["RealTimeStandinCriteria"] = None
     token: typing.Optional[str] = None
@@ -4786,7 +4782,7 @@ class CommandoModeResponse(pydantic.BaseModel):
 
 class CommandoModeTransitionResponse(pydantic.BaseModel):
     commando_mode_token: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     name: typing.Optional[str] = None
     token: typing.Optional[str] = None
     transition: typing.Optional["CommandoModeNestedTransition"] = None
@@ -4801,11 +4797,11 @@ class ControlTokenRequest(pydantic.BaseModel):
 
 
 class ControlTokenResponse(pydantic.BaseModel):
-    control_token: str
+    control_token: typing.Optional[str] = None
 
 
 class CurrencyConversion(pydantic.BaseModel):
-    network: "Network"
+    network: typing.Optional['Network'] = None
 
 
 class CustomerDueDiligenceRequest(pydantic.BaseModel):
@@ -4815,60 +4811,60 @@ class CustomerDueDiligenceRequest(pydantic.BaseModel):
 
 
 class CustomerDueDiligenceResponse(pydantic.BaseModel):
-    account_token: str
-    answer: str
-    bank: str
-    question: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    account_token: typing.Optional[str] = None
+    answer: typing.Optional[str] = None
+    bank: typing.Optional[str] = None
+    question: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class CustomerDueDiligenceUpdateResponse(pydantic.BaseModel):
-    answer: str
+    answer: typing.Optional[str] = None
 
 
 class Device(pydantic.BaseModel):
-    device_id: str
-    ip_address: str
-    language_code: str
-    location: str
-    name: str
-    phone_number: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    device_id: typing.Optional[str] = None
+    ip_address: typing.Optional[str] = None
+    language_code: typing.Optional[str] = None
+    location: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    phone_number: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class DigitalCommerceAuthenticationProgram(pydantic.BaseModel):
-    billing_address_line_1: str
-    billing_address_line_2: str
-    billing_building_number: str
-    billing_city: str
-    billing_country_code: str
-    billing_postal_code: str
-    billing_street_name: str
-    billing_subdivision_major: str
-    billing_subdivision_minor: str
-    email_address: str
-    phone_number: str
+    billing_address_line_1: typing.Optional[str] = None
+    billing_address_line_2: typing.Optional[str] = None
+    billing_building_number: typing.Optional[str] = None
+    billing_city: typing.Optional[str] = None
+    billing_country_code: typing.Optional[str] = None
+    billing_postal_code: typing.Optional[str] = None
+    billing_street_name: typing.Optional[str] = None
+    billing_subdivision_major: typing.Optional[str] = None
+    billing_subdivision_minor: typing.Optional[str] = None
+    email_address: typing.Optional[str] = None
+    phone_number: typing.Optional[str] = None
 
 
 class DigitalServiceProvider(pydantic.BaseModel):
-    cvm_authentication_indicator: str
-    cvm_authentication_method: str
-    digital_service_indicator: str
-    digital_service_provider_identifier_1: str
-    digital_service_provider_identifier_2: str
-    digital_service_provider_type_1: str
-    digital_service_provider_type_2: str
-    first_authentication_factor: str
-    first_authentication_factor_name: str
-    second_authentication_factor: str
-    second_authentication_factor_name: str
-    token_service_provider_id: str
+    cvm_authentication_indicator: typing.Optional[str] = None
+    cvm_authentication_method: typing.Optional[str] = None
+    digital_service_indicator: typing.Optional[str] = None
+    digital_service_provider_identifier_1: typing.Optional[str] = None
+    digital_service_provider_identifier_2: typing.Optional[str] = None
+    digital_service_provider_type_1: typing.Optional[str] = None
+    digital_service_provider_type_2: typing.Optional[str] = None
+    first_authentication_factor: typing.Optional[str] = None
+    first_authentication_factor_name: typing.Optional[str] = None
+    second_authentication_factor: typing.Optional[str] = None
+    second_authentication_factor_name: typing.Optional[str] = None
+    token_service_provider_id: typing.Optional[str] = None
 
 
 class DigitalWalletAndroidPayProvisionRequest(pydantic.BaseModel):
@@ -4880,10 +4876,10 @@ class DigitalWalletAndroidPayProvisionRequest(pydantic.BaseModel):
 
 
 class DigitalWalletAndroidPayProvisionResponse(pydantic.BaseModel):
-    card_token: str
-    created_time: str
-    last_modified_time: str
-    push_tokenize_request_data: "AndroidPushTokenizeRequestData"
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    push_tokenize_request_data: typing.Optional['AndroidPushTokenizeRequestData'] = None
 
 
 class DigitalWalletApplePayProvisionRequest(pydantic.BaseModel):
@@ -4896,12 +4892,12 @@ class DigitalWalletApplePayProvisionRequest(pydantic.BaseModel):
 
 
 class DigitalWalletApplePayProvisionResponse(pydantic.BaseModel):
-    activation_data: str
-    card_token: str
-    created_time: str
-    encrypted_pass_data: str
-    ephemeral_public_key: str
-    last_modified_time: str
+    activation_data: typing.Optional[str] = None
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    encrypted_pass_data: typing.Optional[str] = None
+    ephemeral_public_key: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
 
 
 class DigitalWalletSamsungPayProvisionRequest(pydantic.BaseModel):
@@ -4913,28 +4909,28 @@ class DigitalWalletSamsungPayProvisionRequest(pydantic.BaseModel):
 
 
 class DigitalWalletSamsungPayProvisionResponse(pydantic.BaseModel):
-    card_token: str
-    created_time: str
-    last_modified_time: str
-    push_tokenize_request_data: "SamsungPushTokenizeRequestData"
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    push_tokenize_request_data: typing.Optional['SamsungPushTokenizeRequestData'] = None
 
 
 class DigitalWalletToken(pydantic.BaseModel):
-    address_verification: "AddressVerification"
-    card_token: str
-    created_time: str
-    device: "Device"
-    fulfillment_status: str
-    issuer_eligibility_decision: str
-    last_modified_time: str
-    metadata: "DigitalWalletTokenMetadata"
-    state: str
-    state_reason: str
-    token: str
-    token_service_provider: "TokenServiceProvider"
-    transaction_device: "TransactionDevice"
-    user: "UserCardHolderResponse"
-    wallet_provider_profile: "WalletProviderProfile"
+    address_verification: typing.Optional['AddressVerification'] = None
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    device: typing.Optional['Device'] = None
+    fulfillment_status: typing.Optional[str] = None
+    issuer_eligibility_decision: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    metadata: typing.Optional['DigitalWalletTokenMetadata'] = None
+    state: typing.Optional[str] = None
+    state_reason: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    token_service_provider: typing.Optional['TokenServiceProvider'] = None
+    transaction_device: typing.Optional['TransactionDevice'] = None
+    user: typing.Optional['UserCardHolderResponse'] = None
+    wallet_provider_profile: typing.Optional['WalletProviderProfile'] = None
 
 
 class DigitalWalletTokenAddressVerification(pydantic.BaseModel):
@@ -4947,8 +4943,8 @@ class DigitalWalletTokenHash(pydantic.BaseModel):
 
 
 class DigitalWalletTokenMetadata(pydantic.BaseModel):
-    cardproduct_preferred_notification_language: str
-    issuer_product_config_id: str
+    cardproduct_preferred_notification_language: typing.Optional[str] = None
+    issuer_product_config_id: typing.Optional[str] = None
 
 
 class DigitalWalletTokenTransitionRequest(pydantic.BaseModel):
@@ -4963,15 +4959,15 @@ class DigitalWalletTokenTransitionRequest(pydantic.BaseModel):
 
 class DigitalWalletTokenTransitionResponse(pydantic.BaseModel):
     card_swap: typing.Optional["CardSwapHash"] = None
-    channel: str
+    channel: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
-    digital_wallet_token: "DigitalWalletTokenHash"
-    fulfillment_status: str
+    digital_wallet_token: typing.Optional['DigitalWalletTokenHash'] = None
+    fulfillment_status: typing.Optional[str] = None
     reason: typing.Optional[str] = None
     reason_code: typing.Optional[str] = None
-    state: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -4986,48 +4982,48 @@ class DigitalWalletXPayProvisionRequest(pydantic.BaseModel):
 
 
 class DigitalWalletXPayProvisionResponse(pydantic.BaseModel):
-    card_token: str
-    created_time: str
-    last_modified_time: str
-    push_tokenize_request_data: "XpayPushTokenizeRequestData"
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    push_tokenize_request_data: typing.Optional['XpayPushTokenizeRequestData'] = None
 
 
 class DirectDepositAccountResponse(pydantic.BaseModel):
-    account_number: str
-    allow_immediate_credit: bool
-    business_token: str
-    created_time: str
-    last_modified_time: str
-    routing_number: str
-    state: str
-    token: str
+    account_number: typing.Optional[str] = None
+    allow_immediate_credit: typing.Optional[bool] = None
+    business_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    routing_number: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
     type_: typing.Optional[str] = pydantic.Field(default=None, alias="type")
-    user_token: str
+    user_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class DirectDepositAccountTransitionResponse(pydantic.BaseModel):
-    account_token: str
-    business_token: str
-    channel: str
-    created_time: str
-    reason: str
-    state: str
-    token: str
-    user_token: str
+    account_token: typing.Optional[str] = None
+    business_token: typing.Optional[str] = None
+    channel: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    reason: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class DirectDepositFundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
-    name: str
+    name: typing.Optional[str] = None
 
 
 class EarlyFundsRequestModel(pydantic.BaseModel):
@@ -5040,14 +5036,14 @@ class EchoPingRequest(pydantic.BaseModel):
 
 
 class EchoPingResponse(pydantic.BaseModel):
-    id: str
-    payload: str
-    success: bool
+    id: typing.Optional[str] = None
+    payload: typing.Optional[str] = None
+    success: typing.Optional[bool] = None
 
 
 class ErrorMessageFromWebPushProvisioningRequest(pydantic.BaseModel):
-    error_code: str
-    error_message: str
+    error_code: typing.Optional[str] = None
+    error_message: typing.Optional[str] = None
 
 
 class ExpirationOffset(pydantic.BaseModel):
@@ -5056,14 +5052,14 @@ class ExpirationOffset(pydantic.BaseModel):
 
 
 class Fee(pydantic.BaseModel):
-    amount: float
-    created_time: str
-    currency_code: str
-    last_modified_time: str
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
-    name: str
+    name: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
 
 
 class FeeAttributes(pydantic.BaseModel):
@@ -5074,14 +5070,14 @@ class FeeAttributes(pydantic.BaseModel):
 
 
 class FeeDetail(pydantic.BaseModel):
-    fee: "Fee"
+    fee: typing.Optional['Fee'] = None
     memo: typing.Optional[str] = None
     override_amount: typing.Optional[float] = pydantic.Field(
         default=None, alias="overrideAmount"
     )
     tags: typing.Optional[str] = None
-    token: str
-    transaction_token: str
+    token: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -5103,8 +5099,8 @@ class FeeRefundRequest(pydantic.BaseModel):
 
 
 class FeeRefundResponse(pydantic.BaseModel):
-    created_time: str
-    fee: "Fee"
+    created_time: typing.Optional[str] = None
+    fee: typing.Optional['Fee'] = None
     memo: typing.Optional[str] = None
     original_fee_transaction_token: typing.Optional[str] = None
     override_amount: typing.Optional[float] = pydantic.Field(
@@ -5112,8 +5108,8 @@ class FeeRefundResponse(pydantic.BaseModel):
     )
     state: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
-    transaction_token: str
+    token: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -5134,17 +5130,17 @@ class FeeRequest(pydantic.BaseModel):
 
 
 class FeeResponse(pydantic.BaseModel):
-    active: bool
-    amount: float
+    active: typing.Optional[bool] = None
+    amount: typing.Optional[float] = None
     category: typing.Optional[str] = None
-    created_time: str
-    currency_code: str
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional[str] = None
     fee_attributes: typing.Optional["FeeAttributes"] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
-    name: str
+    name: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
     type_: typing.Optional[str] = pydantic.Field(default=None, alias="type")
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
@@ -5159,12 +5155,12 @@ class FeeTransferRequest(pydantic.BaseModel):
 
 
 class FeeTransferResponse(pydantic.BaseModel):
-    business_token: str
-    created_time: str
-    fees: list["FeeDetail"]
+    business_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    fees: typing.Optional[list['FeeDetail']] = None
     tags: typing.Optional[str] = None
-    token: str
-    user_token: str
+    token: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class FeeUpdateRequest(pydantic.BaseModel):
@@ -5194,22 +5190,22 @@ class FinancialRequestModel(pydantic.BaseModel):
 
 
 class FleetData(pydantic.BaseModel):
-    prompt_data: dict[str, typing.Any]
-    purchase_type: str
+    prompt_data: typing.Optional[dict[str, typing.Any]] = None
+    purchase_type: typing.Optional[str] = None
 
 
 class Flex(pydantic.BaseModel):
-    action: str
-    eligible: str
-    eligible_products: list[str]
-    secondary_credential_identifier: str
-    selected_product: str
+    action: typing.Optional[str] = None
+    eligible: typing.Optional[str] = None
+    eligible_products: typing.Optional[list[str]] = None
+    secondary_credential_identifier: typing.Optional[str] = None
+    selected_product: typing.Optional[str] = None
 
 
 class FraudView(pydantic.BaseModel):
-    issuer_processor: "IssuerFraudView"
-    network: "NetworkFraudView"
-    network_account_intelligence_score: "NetworkAccountIntelligenceScore"
+    issuer_processor: typing.Optional['IssuerFraudView'] = None
+    network: typing.Optional['NetworkFraudView'] = None
+    network_account_intelligence_score: typing.Optional['NetworkAccountIntelligenceScore'] = None
 
 
 class FulfillmentAddressRequest(pydantic.BaseModel):
@@ -5229,7 +5225,7 @@ class FulfillmentAddressRequest(pydantic.BaseModel):
 class Funding(pydantic.BaseModel):
     amount: typing.Optional[float] = None
     gateway_log: typing.Optional["GatewayLogModel"] = None
-    source: "FundingSourceModel"
+    source: typing.Optional['FundingSourceModel'] = None
     source_address: typing.Optional["CardholderAddressResponse"] = None
 
 
@@ -5238,12 +5234,12 @@ class FundingAccountResponseModel(pydantic.BaseModel):
     account_type: typing.Optional[str] = None
     active: typing.Optional[bool] = None
     business_token: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     date_sent_for_verification: typing.Optional[str] = None
     date_verified: typing.Optional[str] = None
     exp_date: typing.Optional[str] = None
     is_default_account: typing.Optional[bool] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     link_partner_account_reference_token: typing.Optional[str] = None
     name_on_account: typing.Optional[str] = None
     partner: typing.Optional[str] = None
@@ -5258,23 +5254,23 @@ class FundingAccountResponseModel(pydantic.BaseModel):
 
 
 class FundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class GatewayLogModel(pydantic.BaseModel):
     duration: typing.Optional[int] = None
-    message: str
-    order_number: str
+    message: typing.Optional[str] = None
+    order_number: typing.Optional[str] = None
     response: typing.Optional["GatewayResponse"] = None
     timed_out: typing.Optional[bool] = None
-    transaction_id: str
+    transaction_id: typing.Optional[str] = None
 
 
 class GatewayProgramCustomHeaderUpdateRequest(pydantic.BaseModel):
@@ -5295,20 +5291,20 @@ class GatewayProgramFundingSourceRequest(pydantic.BaseModel):
 
 
 class GatewayProgramFundingSourceResponse(pydantic.BaseModel):
-    account: str
+    account: typing.Optional[str] = None
     active: typing.Optional[bool] = None
-    basic_auth_password: str
-    basic_auth_username: str
-    created_time: str
-    custom_header: dict[str, typing.Any]
-    last_modified_time: str
-    name: str
+    basic_auth_password: typing.Optional[str] = None
+    basic_auth_username: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    custom_header: typing.Optional[dict[str, typing.Any]] = None
+    last_modified_time: typing.Optional[str] = None
+    name: typing.Optional[str] = None
     oauth_token_provider: typing.Optional["OauthTokenProvider"] = None
-    timeout_millis: int
-    token: str
-    url: str
-    use_mtls: bool
-    version: str
+    timeout_millis: typing.Optional[int] = None
+    token: typing.Optional[str] = None
+    url: typing.Optional[str] = None
+    use_mtls: typing.Optional[bool] = None
+    version: typing.Optional[str] = None
 
 
 class GatewayProgramFundingSourceUpdateRequest(pydantic.BaseModel):
@@ -5324,7 +5320,7 @@ class GatewayProgramFundingSourceUpdateRequest(pydantic.BaseModel):
 
 
 class GatewayResponse(pydantic.BaseModel):
-    code: str
+    code: typing.Optional[str] = None
     data: typing.Optional["JitProgramResponse"] = None
 
 
@@ -5347,42 +5343,42 @@ class GpaRequest(pydantic.BaseModel):
 
 
 class GpaResponse(pydantic.BaseModel):
-    amount: float
+    amount: typing.Optional[float] = None
     business_token: typing.Optional[str] = None
-    created_time: str
-    currency_code: str
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional[str] = None
     fees: typing.Optional[list["FeeDetail"]] = None
-    funding: "Funding"
+    funding: typing.Optional['Funding'] = None
     funding_source_address_token: typing.Optional[str] = None
-    funding_source_token: str
+    funding_source_token: typing.Optional[str] = None
     gateway_message: typing.Optional[str] = None
     gateway_token: typing.Optional[int] = None
     jit_funding: typing.Optional["JitFundingApi"] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
-    response: "Response"
-    state: str
+    response: typing.Optional['Response'] = None
+    state: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
-    transaction_token: str
+    token: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
 
 
 class GpaReturns(pydantic.BaseModel):
-    amount: float
-    created_time: str
-    funding: "Funding"
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    funding: typing.Optional['Funding'] = None
     funding_source_address_token: typing.Optional[str] = None
-    funding_source_token: str
+    funding_source_token: typing.Optional[str] = None
     jit_funding: typing.Optional["JitFundingApi"] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
     original_order_token: typing.Optional[str] = None
-    response: "Response"
-    state: str
+    response: typing.Optional['Response'] = None
+    state: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
-    transaction_token: str
+    token: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
 
 
 class HoldIncrease(pydantic.BaseModel):
@@ -5418,29 +5414,29 @@ class InAppProvisioning(pydantic.BaseModel):
 
 
 class InstallmentData(pydantic.BaseModel):
-    installment_plan_identifier: str
+    installment_plan_identifier: typing.Optional[str] = None
 
 
 class IssuerFraudView(pydantic.BaseModel):
-    fraud_score_reasons: list[str]
-    recommended_action: str
-    risk_level: str
-    riskcontrol_tags: list["RiskcontrolTags"]
-    rule_violations: list[str]
-    score: int
-    triggered_rules: list["TriggeredRule"]
+    fraud_score_reasons: typing.Optional[list[str]] = None
+    recommended_action: typing.Optional[str] = None
+    risk_level: typing.Optional[str] = None
+    riskcontrol_tags: typing.Optional[list['RiskcontrolTags']] = None
+    rule_violations: typing.Optional[list[str]] = None
+    score: typing.Optional[int] = None
+    triggered_rules: typing.Optional[list['TriggeredRule']] = None
 
 
 class JitAccountNameVerification(pydantic.BaseModel):
-    gateway: "AccountNameVerificationSource"
-    issuer: "AccountNameVerificationSource"
-    request: "AniInformation"
+    gateway: typing.Optional['AccountNameVerificationSource'] = None
+    issuer: typing.Optional['AccountNameVerificationSource'] = None
+    request: typing.Optional['AniInformation'] = None
 
 
 class JitAddressVerification(pydantic.BaseModel):
-    gateway: "AddressVerificationSource"
-    issuer: "AddressVerificationSource"
-    request: "AvsInformation"
+    gateway: typing.Optional['AddressVerificationSource'] = None
+    issuer: typing.Optional['AddressVerificationSource'] = None
+    request: typing.Optional['AvsInformation'] = None
 
 
 class JitFunding(pydantic.BaseModel):
@@ -5453,7 +5449,7 @@ class JitFundingApi(pydantic.BaseModel):
     account_name_verification: typing.Optional["JitAccountNameVerification"] = None
     acting_user_token: typing.Optional[str] = None
     address_verification: typing.Optional["JitAddressVerification"] = None
-    amount: float
+    amount: typing.Optional[float] = None
     anticipated_amount_supported: typing.Optional[bool] = None
     balances: typing.Optional[dict[str, typing.Any]] = None
     business_token: typing.Optional[str] = None
@@ -5461,11 +5457,11 @@ class JitFundingApi(pydantic.BaseModel):
     incremental_authorization_jit_funding_tokens: typing.Optional[list[str]] = None
     jit_account_name_verification: typing.Optional["JitAccountNameVerification"] = None
     memo: typing.Optional[str] = None
-    method: str
+    method: typing.Optional[str] = None
     original_jit_funding_token: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
-    user_token: str
+    token: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class JitFundingPaymentcardFundingSource(pydantic.BaseModel):
@@ -5488,7 +5484,7 @@ class JitFundingProgramgatewayFundingSource(pydantic.BaseModel):
 
 class JitProgramResponse(pydantic.BaseModel):
     flex: typing.Optional["Flex"] = None
-    jit_funding: "JitFundingApi"
+    jit_funding: typing.Optional['JitFundingApi'] = None
     network_metadata: typing.Optional["NetworkMetadata"] = None
 
 
@@ -5503,8 +5499,8 @@ class KycRequest(pydantic.BaseModel):
 
 class KycResponse(pydantic.BaseModel):
     business_token: typing.Optional[str] = None
-    created_time: str
-    last_modified_time: str
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
     manual_override: typing.Optional[bool] = None
     notes: typing.Optional[str] = None
     reference_id: typing.Optional[str] = None
@@ -5514,9 +5510,9 @@ class KycResponse(pydantic.BaseModel):
 
 
 class Link(pydantic.BaseModel):
-    href: str
-    method: str
-    rel: str
+    href: typing.Optional[str] = None
+    method: typing.Optional[str] = None
+    rel: typing.Optional[str] = None
 
 
 class LoginRequestModel(pydantic.BaseModel):
@@ -5526,8 +5522,8 @@ class LoginRequestModel(pydantic.BaseModel):
 
 
 class LoginResponseModel(pydantic.BaseModel):
-    access_token: "AccessTokenResponse"
-    user: "UserCardHolderResponse"
+    access_token: typing.Optional['AccessTokenResponse'] = None
+    user: typing.Optional['UserCardHolderResponse'] = None
 
 
 class ManualEntry(pydantic.BaseModel):
@@ -5551,10 +5547,10 @@ class MccGroupUpdateModel(pydantic.BaseModel):
 
 
 class MediaContent(pydantic.BaseModel):
-    data: str
-    height: str
-    type_: str = pydantic.Field(alias="type")
-    width: str
+    data: typing.Optional[str] = None
+    height: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
+    width: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -5567,12 +5563,12 @@ class MerchantGroupRequest(pydantic.BaseModel):
 
 
 class MerchantGroupResponse(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    last_modified_time: str
-    mids: list[str]
-    name: str
-    token: str
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    mids: typing.Optional[list[str]] = None
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class MerchantGroupUpdateRequest(pydantic.BaseModel):
@@ -5589,11 +5585,11 @@ class MerchantResponseModel(pydantic.BaseModel):
     contact: typing.Optional[str] = None
     contact_email: typing.Optional[str] = None
     country: typing.Optional[str] = None
-    created_time: str
-    last_modified_time: str
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
     latitude: typing.Optional[float] = None
     longitude: typing.Optional[float] = None
-    name: str
+    name: typing.Optional[str] = None
     partial_auth_flag: typing.Optional[bool] = None
     phone: typing.Optional[str] = None
     province: typing.Optional[str] = None
@@ -5614,23 +5610,23 @@ class MoneyInTransaction(pydantic.BaseModel):
 
 
 class Msa(pydantic.BaseModel):
-    campaign_token: str
-    reload_amount: float
-    trigger_amount: float
+    campaign_token: typing.Optional[str] = None
+    reload_amount: typing.Optional[float] = None
+    trigger_amount: typing.Optional[float] = None
 
 
 class Network(pydantic.BaseModel):
-    conversion_rate: float
-    dynamic_currency_conversion: bool
-    original_amount: float
-    original_currency_code: str
-    settlement_data: "SettlementData"
+    conversion_rate: typing.Optional[float] = None
+    dynamic_currency_conversion: typing.Optional[bool] = None
+    original_amount: typing.Optional[float] = None
+    original_currency_code: typing.Optional[str] = None
+    settlement_data: typing.Optional['SettlementData'] = None
 
 
 class NetworkAccountIntelligenceScore(pydantic.BaseModel):
-    name: str
-    service_type: str
-    value: str
+    name: typing.Optional[str] = None
+    service_type: typing.Optional[str] = None
+    value: typing.Optional[str] = None
 
 
 class NetworkFeeModel(pydantic.BaseModel):
@@ -5643,15 +5639,15 @@ class NetworkFeeModel(pydantic.BaseModel):
 
 
 class NetworkFraudView(pydantic.BaseModel):
-    account_risk_score: str
-    account_risk_score_reason_code: str
-    card_not_present_transaction_risk_score: str
-    dii_score: str
-    dii_score_reason_code: str
-    transaction_account_attack_intelligence_score: str
-    transaction_risk_score: int
-    transaction_risk_score_reason_code: str
-    transaction_risk_score_reason_description: str
+    account_risk_score: typing.Optional[str] = None
+    account_risk_score_reason_code: typing.Optional[str] = None
+    card_not_present_transaction_risk_score: typing.Optional[str] = None
+    dii_score: typing.Optional[str] = None
+    dii_score_reason_code: typing.Optional[str] = None
+    transaction_account_attack_intelligence_score: typing.Optional[str] = None
+    transaction_risk_score: typing.Optional[int] = None
+    transaction_risk_score_reason_code: typing.Optional[str] = None
+    transaction_risk_score_reason_description: typing.Optional[str] = None
 
 
 class NetworkMetadata(pydantic.BaseModel):
@@ -5688,23 +5684,23 @@ class OrderScope(pydantic.BaseModel):
 
 
 class OriginalCredit(pydantic.BaseModel):
-    deferred_hold_by: str
-    entry_device_type: str
-    fast_funds_enabled: bool
-    funding_source: str
-    reference_id: str
-    screening_score: str
-    sender_account_number: str
-    sender_account_type: str
-    sender_address: str
-    sender_city: str
-    sender_country: str
-    sender_date_of_birth: str
-    sender_name: str
-    sender_postal_code: str
-    sender_state: str
-    transaction_purpose: str
-    transaction_type: str
+    deferred_hold_by: typing.Optional[str] = None
+    entry_device_type: typing.Optional[str] = None
+    fast_funds_enabled: typing.Optional[bool] = None
+    funding_source: typing.Optional[str] = None
+    reference_id: typing.Optional[str] = None
+    screening_score: typing.Optional[str] = None
+    sender_account_number: typing.Optional[str] = None
+    sender_account_type: typing.Optional[str] = None
+    sender_address: typing.Optional[str] = None
+    sender_city: typing.Optional[str] = None
+    sender_country: typing.Optional[str] = None
+    sender_date_of_birth: typing.Optional[str] = None
+    sender_name: typing.Optional[str] = None
+    sender_postal_code: typing.Optional[str] = None
+    sender_state: typing.Optional[str] = None
+    transaction_purpose: typing.Optional[str] = None
+    transaction_type: typing.Optional[str] = None
 
 
 class OriginalCreditSenderData(pydantic.BaseModel):
@@ -5756,10 +5752,10 @@ class PanRequest(pydantic.BaseModel):
 
 
 class PanResponse(pydantic.BaseModel):
-    card_token: str
-    created_time: str
-    last_modified_time: str
-    user_token: str
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    user_token: typing.Optional[str] = None
 
 
 class PasswordUpdateModel(pydantic.BaseModel):
@@ -5768,43 +5764,43 @@ class PasswordUpdateModel(pydantic.BaseModel):
 
 
 class PaymentCardFundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
-    account_suffix: str
-    account_type: str
+    account_suffix: typing.Optional[str] = None
+    account_type: typing.Optional[str] = None
     business_token: typing.Optional[str] = None
-    exp_date: str
+    exp_date: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
 
 
 class PaymentCardResponseModel(pydantic.BaseModel):
-    account_suffix: str
-    account_type: str
-    active: bool
+    account_suffix: typing.Optional[str] = None
+    account_type: typing.Optional[str] = None
+    active: typing.Optional[bool] = None
     business_token: typing.Optional[str] = None
-    created_time: str
-    exp_date: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    created_time: typing.Optional[str] = None
+    exp_date: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
     user_token: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class PaymentFacilitatorModel(pydantic.BaseModel):
-    city: str
-    country_code: str
-    postal_code: str
-    state: str
-    street_address: str
+    city: typing.Optional[str] = None
+    country_code: typing.Optional[str] = None
+    postal_code: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    street_address: typing.Optional[str] = None
 
 
 class PeerTransferRequest(pydantic.BaseModel):
@@ -5820,16 +5816,16 @@ class PeerTransferRequest(pydantic.BaseModel):
 
 
 class PeerTransferResponse(pydantic.BaseModel):
-    amount: float
-    created_time: str
-    currency_code: str
+    amount: typing.Optional[float] = None
+    created_time: typing.Optional[str] = None
+    currency_code: typing.Optional[str] = None
     memo: typing.Optional[str] = None
     recipient_business_token: typing.Optional[str] = None
     recipient_user_token: typing.Optional[str] = None
     sender_business_token: typing.Optional[str] = None
     sender_user_token: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
 
 
 class PinRequest(pydantic.BaseModel):
@@ -5843,12 +5839,12 @@ class PinRevealRequest(pydantic.BaseModel):
 
 
 class PingResponse(pydantic.BaseModel):
-    env: str
-    id: str
-    revision: str
-    success: bool
-    timestamp: str
-    version: str
+    env: typing.Optional[str] = None
+    id: typing.Optional[str] = None
+    revision: typing.Optional[str] = None
+    success: typing.Optional[bool] = None
+    timestamp: typing.Optional[str] = None
+    version: typing.Optional[str] = None
 
 
 class Poi(pydantic.BaseModel):
@@ -5858,28 +5854,28 @@ class Poi(pydantic.BaseModel):
 
 
 class Pos(pydantic.BaseModel):
-    card_data_input_capability: str
-    card_holder_presence: bool
-    card_presence: bool
-    cardholder_authentication_method: str
-    country_code: str
-    county: str
-    is_installment: bool
-    is_recurring: bool
-    pan_entry_mode: str
-    partial_approval_capable: bool
-    pin_entry_mode: str
-    pin_present: bool
-    purchase_amount_only: bool
-    special_condition_indicator: str
-    state: str
-    terminal_attendance: str
-    terminal_id: str
-    terminal_location: str
-    terminal_type: str
-    transaction_initiated_by: str
-    transaction_initiated_category: str
-    zip: str
+    card_data_input_capability: typing.Optional[str] = None
+    card_holder_presence: typing.Optional[bool] = None
+    card_presence: typing.Optional[bool] = None
+    cardholder_authentication_method: typing.Optional[str] = None
+    country_code: typing.Optional[str] = None
+    county: typing.Optional[str] = None
+    is_installment: typing.Optional[bool] = None
+    is_recurring: typing.Optional[bool] = None
+    pan_entry_mode: typing.Optional[str] = None
+    partial_approval_capable: typing.Optional[bool] = None
+    pin_entry_mode: typing.Optional[str] = None
+    pin_present: typing.Optional[bool] = None
+    purchase_amount_only: typing.Optional[bool] = None
+    special_condition_indicator: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    terminal_attendance: typing.Optional[str] = None
+    terminal_id: typing.Optional[str] = None
+    terminal_location: typing.Optional[str] = None
+    terminal_type: typing.Optional[str] = None
+    transaction_initiated_by: typing.Optional[str] = None
+    transaction_initiated_category: typing.Optional[str] = None
+    zip: typing.Optional[str] = None
 
 
 class PreKycControls(pydantic.BaseModel):
@@ -5891,26 +5887,26 @@ class PreKycControls(pydantic.BaseModel):
 
 
 class PrecedingTransaction(pydantic.BaseModel):
-    amount: float
-    token: str
+    amount: typing.Optional[float] = None
+    token: typing.Optional[str] = None
 
 
 class Program(pydantic.BaseModel):
-    long_code: str
-    program_id: str
-    short_code: str
+    long_code: typing.Optional[str] = None
+    program_id: typing.Optional[str] = None
+    short_code: typing.Optional[str] = None
 
 
 class ProgramFundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
-    name: str
+    name: typing.Optional[str] = None
 
 
 class ProgramFundingSourceRequest(pydantic.BaseModel):
@@ -5920,12 +5916,12 @@ class ProgramFundingSourceRequest(pydantic.BaseModel):
 
 
 class ProgramFundingSourceResponse(pydantic.BaseModel):
-    account: str
+    account: typing.Optional[str] = None
     active: typing.Optional[bool] = None
-    created_time: str
-    last_modified_time: str
-    name: str
-    token: str
+    created_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class ProgramFundingSourceUpdateRequest(pydantic.BaseModel):
@@ -5934,24 +5930,24 @@ class ProgramFundingSourceUpdateRequest(pydantic.BaseModel):
 
 
 class ProgramGatewayFundingSourceModel(pydantic.BaseModel):
-    active: bool
-    created_time: str
-    is_default_account: bool
-    last_modified_time: str
-    token: str
-    type_: str = pydantic.Field(alias="type")
+    active: typing.Optional[bool] = None
+    created_time: typing.Optional[str] = None
+    is_default_account: typing.Optional[bool] = None
+    last_modified_time: typing.Optional[str] = None
+    token: typing.Optional[str] = None
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
-    name: str
+    name: typing.Optional[str] = None
 
 
 class ProgramReserveAccountBalance(pydantic.BaseModel):
-    available_balance: float
-    balances: dict[str, typing.Any]
-    credit_balance: float
-    currency_code: str
-    ledger_balance: float
-    pending_credits: float
+    available_balance: typing.Optional[float] = None
+    balances: typing.Optional[dict[str, typing.Any]] = None
+    credit_balance: typing.Optional[float] = None
+    currency_code: typing.Optional[str] = None
+    ledger_balance: typing.Optional[float] = None
+    pending_credits: typing.Optional[float] = None
 
 
 class ProgramReserveDepositRequest(pydantic.BaseModel):
@@ -5970,10 +5966,10 @@ class ProgramReserveDepositRequest(pydantic.BaseModel):
 
 class ProgramReserveTransactionResponse(pydantic.BaseModel):
     amount: typing.Optional[float] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     currency_code: typing.Optional[str] = None
     is_collateral: typing.Optional[bool] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
     state: typing.Optional[str] = None
     tags: typing.Optional[str] = None
@@ -5997,17 +5993,17 @@ class ProgramTransfer(pydantic.BaseModel):
 
 
 class ProgramTransferResponse(pydantic.BaseModel):
-    amount: float
+    amount: typing.Optional[float] = None
     business_token: typing.Optional[str] = None
     created_time: typing.Optional[str] = None
-    currency_code: str
+    currency_code: typing.Optional[str] = None
     fees: typing.Optional[list["FeeDetail"]] = None
     jit_funding: typing.Optional["JitFundingApi"] = None
     memo: typing.Optional[str] = None
     tags: typing.Optional[str] = None
     token: typing.Optional[str] = None
-    transaction_token: str
-    type_token: str
+    transaction_token: typing.Optional[str] = None
+    type_token: typing.Optional[str] = None
     user_token: typing.Optional[str] = None
 
 
@@ -6022,9 +6018,9 @@ class ProgramTransferTypeResponse(pydantic.BaseModel):
     created_time: typing.Optional[str] = None
     last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
-    program_funding_source_token: str
+    program_funding_source_token: typing.Optional[str] = None
     tags: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
 
 
 class ProvisioningControls(pydantic.BaseModel):
@@ -6052,9 +6048,9 @@ class PushToCardDisburseRequest(pydantic.BaseModel):
 
 class PushToCardDisbursementResponse(pydantic.BaseModel):
     amount: typing.Optional[float] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     currency_code: typing.Optional[str] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     memo: typing.Optional[str] = None
     payment_instrument_token: typing.Optional[str] = None
     status: typing.Optional[str] = None
@@ -6082,12 +6078,12 @@ class PushToCardResponse(pydantic.BaseModel):
     address_2: typing.Optional[str] = None
     city: typing.Optional[str] = None
     country: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     exp_date: typing.Optional[str] = None
     fast_fund_transfer_eligible: typing.Optional[bool] = None
     gambling_fund_transfer_eligible: typing.Optional[bool] = None
     last_four: typing.Optional[str] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     last_name: typing.Optional[str] = None
     name_on_card: typing.Optional[str] = None
     postal_code: typing.Optional[str] = None
@@ -6096,12 +6092,12 @@ class PushToCardResponse(pydantic.BaseModel):
 
 
 class RealTimeFeeGroup(pydantic.BaseModel):
-    active: bool
+    active: typing.Optional[bool] = None
     created_time: typing.Optional[str] = None
     fee_tokens: typing.Optional[list[str]] = None
     last_modified_time: typing.Optional[str] = None
-    name: str
-    token: str
+    name: typing.Optional[str] = None
+    token: typing.Optional[str] = None
 
 
 class RealTimeFeeGroupCreateRequest(pydantic.BaseModel):
@@ -6118,10 +6114,10 @@ class RealTimeFeeGroupRequest(pydantic.BaseModel):
 
 
 class RealTimeStandinCriteria(pydantic.BaseModel):
-    enabled: bool
-    include_application_errors: bool
-    include_connection_errors: bool
-    include_response_timeouts: bool
+    enabled: typing.Optional[bool] = None
+    include_application_errors: typing.Optional[bool] = None
+    include_connection_errors: typing.Optional[bool] = None
+    include_response_timeouts: typing.Optional[bool] = None
 
 
 class RealtimeFeeTransferRequest(pydantic.BaseModel):
@@ -6152,38 +6148,38 @@ class ResetUserPasswordModel(pydantic.BaseModel):
 
 class Response(pydantic.BaseModel):
     additional_information: typing.Optional[str] = None
-    code: str
+    code: typing.Optional[str] = None
     memo: typing.Optional[str] = None
 
 
 class Result(pydantic.BaseModel):
-    codes: list["ResultCode"]
-    status: str
+    codes: typing.Optional[list['ResultCode']] = None
+    status: typing.Optional[str] = None
 
 
 class ResultCode(pydantic.BaseModel):
-    code: str
-    message: str
+    code: typing.Optional[str] = None
+    message: typing.Optional[str] = None
 
 
 class RiskAssessment(pydantic.BaseModel):
-    score: str
-    version: str
+    score: typing.Optional[str] = None
+    version: typing.Optional[str] = None
 
 
 class RiskcontrolTags(pydantic.BaseModel):
-    rule_name: str
-    tag: str
-    values: list[str]
+    rule_name: typing.Optional[str] = None
+    tag: typing.Optional[str] = None
+    values: typing.Optional[list[str]] = None
 
 
 class SamsungPushTokenizeRequestData(pydantic.BaseModel):
-    card_type: str
-    display_name: str
-    extra_provision_payload: str
-    last_digits: str
-    network: str
-    token_service_provider: str
+    card_type: typing.Optional[str] = None
+    display_name: typing.Optional[str] = None
+    extra_provision_payload: typing.Optional[str] = None
+    last_digits: typing.Optional[str] = None
+    network: typing.Optional[str] = None
+    token_service_provider: typing.Optional[str] = None
 
 
 class SelectiveAuth(pydantic.BaseModel):
@@ -6204,9 +6200,9 @@ class SendingProvisioningDataToGooglePayBackendRequest(pydantic.BaseModel):
 
 
 class SettlementData(pydantic.BaseModel):
-    amount: float
-    conversion_rate: float
-    currency_code: str
+    amount: typing.Optional[float] = None
+    conversion_rate: typing.Optional[float] = None
+    currency_code: typing.Optional[str] = None
 
 
 class Shipping(pydantic.BaseModel):
@@ -6217,8 +6213,8 @@ class Shipping(pydantic.BaseModel):
 
 
 class SimulationResponseModel(pydantic.BaseModel):
-    raw_iso8583: dict[str, typing.Any]
-    transaction: "TransactionModel"
+    raw_iso8583: typing.Optional[dict[str, typing.Any]] = None
+    transaction: typing.Optional['TransactionModel'] = None
 
 
 class SpendControlAssociation(pydantic.BaseModel):
@@ -6228,10 +6224,10 @@ class SpendControlAssociation(pydantic.BaseModel):
 
 
 class SsnResponseModel(pydantic.BaseModel):
-    nin: str
-    sin: str
-    ssn: str
-    tin: str
+    nin: typing.Optional[str] = None
+    sin: typing.Optional[str] = None
+    ssn: typing.Optional[str] = None
+    tin: typing.Optional[str] = None
 
 
 class StopOrderRequest(pydantic.BaseModel):
@@ -6243,21 +6239,21 @@ class StopOrderRequest(pydantic.BaseModel):
 
 
 class StopOrderResponse(pydantic.BaseModel):
-    card_token: str
-    created_time: str
-    duration: int
-    duration_unit: str
-    expiry_time: str
-    last_modified_time: str
-    merchant_id: str
+    card_token: typing.Optional[str] = None
+    created_time: typing.Optional[str] = None
+    duration: typing.Optional[int] = None
+    duration_unit: typing.Optional[str] = None
+    expiry_time: typing.Optional[str] = None
+    last_modified_time: typing.Optional[str] = None
+    merchant_id: typing.Optional[str] = None
     merchant_name: typing.Optional[str] = None
     reason_description: typing.Optional[str] = None
-    status: str
-    stop_order_token: str
-    stop_reason: str
-    transaction_token: str
+    status: typing.Optional[str] = None
+    stop_order_token: typing.Optional[str] = None
+    stop_reason: typing.Optional[str] = None
+    transaction_token: typing.Optional[str] = None
     update_reason: typing.Optional[str] = None
-    user_token: str
+    user_token: typing.Optional[str] = None
 
 
 class StopOrderUpdateRequest(pydantic.BaseModel):
@@ -6270,27 +6266,27 @@ class StopOrderUpdateRequest(pydantic.BaseModel):
 
 class StoreResponseModel(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    address1: str
+    address1: typing.Optional[str] = None
     address2: typing.Optional[str] = None
-    city: str
+    city: typing.Optional[str] = None
     contact: typing.Optional[str] = None
     contact_email: typing.Optional[str] = None
     country: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     keyed_auth_cvv_enforced: typing.Optional[bool] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     latitude: typing.Optional[float] = None
     longitude: typing.Optional[float] = None
-    merchant_token: str
-    mid: str
-    name: str
+    merchant_token: typing.Optional[str] = None
+    mid: typing.Optional[str] = None
+    name: typing.Optional[str] = None
     network_mid: typing.Optional[str] = None
     partial_approval_capable: typing.Optional[bool] = None
     partial_auth_flag: typing.Optional[bool] = None
     phone: typing.Optional[str] = None
     postal_code: typing.Optional[str] = None
     province: typing.Optional[str] = None
-    state: str
+    state: typing.Optional[str] = None
     token: typing.Optional[str] = None
     zip: typing.Optional[str] = None
 
@@ -6312,19 +6308,19 @@ class StrongCustomerAuthenticationLimits(pydantic.BaseModel):
 
 
 class Tag(pydantic.BaseModel):
-    name: str
-    value: str
+    name: typing.Optional[str] = None
+    value: typing.Optional[str] = None
 
 
 class TerminalModel(pydantic.BaseModel):
-    card_presence: str
-    cardholder_presence: str
-    partial_approval_capable: str
-    pin_present: str
-    special_condition_indicator: str
-    tid: str
-    transaction_initiated_by: str
-    transaction_initiated_category: str
+    card_presence: typing.Optional[str] = None
+    cardholder_presence: typing.Optional[str] = None
+    partial_approval_capable: typing.Optional[str] = None
+    pin_present: typing.Optional[str] = None
+    special_condition_indicator: typing.Optional[str] = None
+    tid: typing.Optional[str] = None
+    transaction_initiated_by: typing.Optional[str] = None
+    transaction_initiated_category: typing.Optional[str] = None
 
 
 class Text(pydantic.BaseModel):
@@ -6351,7 +6347,7 @@ class TokenRequest(pydantic.BaseModel):
 
 class TokenServiceProvider(pydantic.BaseModel):
     correlation_id: typing.Optional[str] = None
-    pan_reference_id: str
+    pan_reference_id: typing.Optional[str] = None
     token_assurance_level: typing.Optional[str] = None
     token_eligibility_decision: typing.Optional[str] = None
     token_expiration: typing.Optional[str] = None
@@ -6371,35 +6367,35 @@ class TokenUpdateRequest(pydantic.BaseModel):
 
 
 class TransactionCardAcceptor(pydantic.BaseModel):
-    address: str
-    business_registration_id: str
-    business_registration_id_type: str
-    city: str
-    country_code: str
-    country_of_origin: str
-    customer_service_phone: str
-    geographic_coordinates: str
-    independent_sales_organization_id: str
-    legal_business_name: str
-    mcc: str
-    mcc_groups: list[str]
-    merchant_tax_id: str
-    merchant_vat_registration_id: str
-    mid: str
-    name: str
-    network_assigned_id: str
-    network_mid: str
-    payment_facilitator_id: str
-    payment_facilitator_name: str
-    phone: str
-    poi: "TerminalModel"
-    postal_code: str
-    service_geographic_coordinates: str
-    special_merchant_id: str
-    state: str
-    sub_merchant_id: str
-    transfer_service_provider_name: str
-    url: str
+    address: typing.Optional[str] = None
+    business_registration_id: typing.Optional[str] = None
+    business_registration_id_type: typing.Optional[str] = None
+    city: typing.Optional[str] = None
+    country_code: typing.Optional[str] = None
+    country_of_origin: typing.Optional[str] = None
+    customer_service_phone: typing.Optional[str] = None
+    geographic_coordinates: typing.Optional[str] = None
+    independent_sales_organization_id: typing.Optional[str] = None
+    legal_business_name: typing.Optional[str] = None
+    mcc: typing.Optional[str] = None
+    mcc_groups: typing.Optional[list[str]] = None
+    merchant_tax_id: typing.Optional[str] = None
+    merchant_vat_registration_id: typing.Optional[str] = None
+    mid: typing.Optional[str] = None
+    name: typing.Optional[str] = None
+    network_assigned_id: typing.Optional[str] = None
+    network_mid: typing.Optional[str] = None
+    payment_facilitator_id: typing.Optional[str] = None
+    payment_facilitator_name: typing.Optional[str] = None
+    phone: typing.Optional[str] = None
+    poi: typing.Optional['TerminalModel'] = None
+    postal_code: typing.Optional[str] = None
+    service_geographic_coordinates: typing.Optional[str] = None
+    special_merchant_id: typing.Optional[str] = None
+    state: typing.Optional[str] = None
+    sub_merchant_id: typing.Optional[str] = None
+    transfer_service_provider_name: typing.Optional[str] = None
+    url: typing.Optional[str] = None
 
 
 class TransactionControls(pydantic.BaseModel):
@@ -6426,26 +6422,26 @@ class TransactionControls(pydantic.BaseModel):
 
 
 class TransactionDevice(pydantic.BaseModel):
-    binding_id: str
-    ip_address: str
-    location: str
-    phone_number: str
+    binding_id: typing.Optional[str] = None
+    ip_address: typing.Optional[str] = None
+    location: typing.Optional[str] = None
+    phone_number: typing.Optional[str] = None
 
 
 class TransactionMetadata(pydantic.BaseModel):
-    airline: "Airline"
-    authorization_life_cycle: int
-    cross_border_transaction: bool
-    is_deferred_authorization: bool
-    is_lodging_auto_rental: bool
-    lodging_auto_rental_start_date: str
-    memo: str
-    moto_indicator: str
-    one_leg_out: bool
-    payment_channel: str
-    special_purchase_id: str
-    transaction_category: str
-    transit: "Transit"
+    airline: typing.Optional['Airline'] = None
+    authorization_life_cycle: typing.Optional[int] = None
+    cross_border_transaction: typing.Optional[bool] = None
+    is_deferred_authorization: typing.Optional[bool] = None
+    is_lodging_auto_rental: typing.Optional[bool] = None
+    lodging_auto_rental_start_date: typing.Optional[str] = None
+    memo: typing.Optional[str] = None
+    moto_indicator: typing.Optional[str] = None
+    one_leg_out: typing.Optional[bool] = None
+    payment_channel: typing.Optional[str] = None
+    special_purchase_id: typing.Optional[str] = None
+    transaction_category: typing.Optional[str] = None
+    transit: typing.Optional['Transit'] = None
 
 
 class TransactionModel(pydantic.BaseModel):
@@ -6457,11 +6453,11 @@ class TransactionModel(pydantic.BaseModel):
     acquirer_fee_amount: typing.Optional[float] = None
     acquirer_reference_data: typing.Optional[str] = None
     acquirer_reference_id: typing.Optional[str] = None
-    acting_user_token: str
+    acting_user_token: typing.Optional[str] = None
     address_verification: typing.Optional["AddressVerificationModel"] = None
     advice_reason_code: typing.Optional[str] = None
     advice_reason_details: typing.Optional[str] = None
-    amount: float
+    amount: typing.Optional[float] = None
     amount_to_be_released: typing.Optional[float] = None
     anticipated_amount: typing.Optional[float] = None
     approval_code: typing.Optional[str] = None
@@ -6564,7 +6560,7 @@ class TransactionModel(pydantic.BaseModel):
     standin_approved_by: typing.Optional[str] = None
     standin_by: typing.Optional[str] = None
     standin_reason: typing.Optional[str] = None
-    state: str
+    state: typing.Optional[str] = None
     store: typing.Optional["StoreResponseModel"] = None
     strong_customer_authentication: typing.Optional[
         "StrongCustomerAuthenticationModel"
@@ -6572,10 +6568,10 @@ class TransactionModel(pydantic.BaseModel):
     sub_type: typing.Optional[str] = None
     subnetwork: typing.Optional[str] = None
     to_account: typing.Optional[str] = None
-    token: str
+    token: typing.Optional[str] = None
     transaction_attributes: typing.Optional[dict[str, typing.Any]] = None
     transaction_metadata: typing.Optional["TransactionMetadata"] = None
-    type_: str = pydantic.Field(alias="type")
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
     user: typing.Optional["CardholderMetadata"] = None
     user_token: typing.Optional[str] = None
     user_transaction_time: typing.Optional[str] = None
@@ -6600,16 +6596,16 @@ class TransactionOptions(pydantic.BaseModel):
 
 
 class Transit(pydantic.BaseModel):
-    transaction_type: str
-    transportation_mode: str
+    transaction_type: typing.Optional[str] = None
+    transportation_mode: typing.Optional[str] = None
 
 
 class TriggeredRule(pydantic.BaseModel):
-    alert: bool
-    entity_type: str
-    rule_name: str
-    suppress_alert: bool
-    tags: list["Tag"]
+    alert: typing.Optional[bool] = None
+    entity_type: typing.Optional[str] = None
+    rule_name: typing.Optional[str] = None
+    suppress_alert: typing.Optional[bool] = None
+    tags: typing.Optional[list['Tag']] = None
 
 
 class UnloadRequestModel(pydantic.BaseModel):
@@ -6622,7 +6618,7 @@ class UnloadRequestModel(pydantic.BaseModel):
 
 
 class UserAccountsBalanceResponse(pydantic.BaseModel):
-    account_balances: list["AccountBalance"]
+    account_balances: typing.Optional[list['AccountBalance']] = None
     user_token: typing.Optional[str] = None
 
 
@@ -6644,7 +6640,7 @@ class UserCardHolderResponse(pydantic.BaseModel):
     company: typing.Optional[str] = None
     corporate_card_holder: typing.Optional[bool] = None
     country: typing.Optional[str] = None
-    created_time: str
+    created_time: typing.Optional[str] = None
     email: typing.Optional[str] = None
     first_name: typing.Optional[str] = None
     gender: typing.Optional[str] = None
@@ -6653,7 +6649,7 @@ class UserCardHolderResponse(pydantic.BaseModel):
     id_card_number: typing.Optional[str] = None
     identifications: typing.Optional[list["IdentificationResponseModel"]] = None
     ip_address: typing.Optional[str] = None
-    last_modified_time: str
+    last_modified_time: typing.Optional[str] = None
     last_name: typing.Optional[str] = None
     metadata: typing.Optional[dict[str, typing.Any]] = None
     middle_name: typing.Optional[str] = None
@@ -6689,11 +6685,11 @@ class VcnDataModel(pydantic.BaseModel):
 
 class VelocityControlBalanceResponse(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    amount_limit: float
+    amount_limit: typing.Optional[float] = None
     approvals_only: typing.Optional[bool] = None
     association: typing.Optional["SpendControlAssociation"] = None
-    available: "Available"
-    currency_code: str
+    available: typing.Optional['Available'] = None
+    currency_code: typing.Optional[str] = None
     include_cashback: typing.Optional[bool] = None
     include_credits: typing.Optional[bool] = None
     include_purchases: typing.Optional[bool] = None
@@ -6704,7 +6700,7 @@ class VelocityControlBalanceResponse(pydantic.BaseModel):
     name: typing.Optional[str] = None
     token: typing.Optional[str] = None
     usage_limit: typing.Optional[int] = None
-    velocity_window: str
+    velocity_window: typing.Optional[str] = None
 
 
 class VelocityControlRequest(pydantic.BaseModel):
@@ -6728,10 +6724,10 @@ class VelocityControlRequest(pydantic.BaseModel):
 
 class VelocityControlResponse(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    amount_limit: float
+    amount_limit: typing.Optional[float] = None
     approvals_only: typing.Optional[bool] = None
     association: typing.Optional["SpendControlAssociation"] = None
-    currency_code: str
+    currency_code: typing.Optional[str] = None
     include_cashback: typing.Optional[bool] = None
     include_credits: typing.Optional[bool] = None
     include_purchases: typing.Optional[bool] = None
@@ -6742,7 +6738,7 @@ class VelocityControlResponse(pydantic.BaseModel):
     name: typing.Optional[str] = None
     token: typing.Optional[str] = None
     usage_limit: typing.Optional[int] = None
-    velocity_window: str
+    velocity_window: typing.Optional[str] = None
 
 
 class VelocityControlUpdateRequest(pydantic.BaseModel):
@@ -6784,15 +6780,15 @@ class VisaClickToPayCard(pydantic.BaseModel):
 
 
 class VisaClickToPayConsumerInformation(pydantic.BaseModel):
-    country_code: str = pydantic.Field(alias="countryCode")
-    emails: list[str]
-    external_consumer_i_d: str = pydantic.Field(alias="externalConsumerID")
-    first_name: str = pydantic.Field(alias="firstName")
-    last_name: str = pydantic.Field(alias="lastName")
-    locale: str
-    middle_name: str = pydantic.Field(alias="middleName")
-    phones: list[str]
-    state: str
+    country_code: typing.Optional[str] = pydantic.Field(default=None, alias='countryCode')
+    emails: typing.Optional[list[str]] = None
+    external_consumer_i_d: typing.Optional[str] = pydantic.Field(default=None, alias='externalConsumerID')
+    first_name: typing.Optional[str] = pydantic.Field(default=None, alias='firstName')
+    last_name: typing.Optional[str] = pydantic.Field(default=None, alias='lastName')
+    locale: typing.Optional[str] = None
+    middle_name: typing.Optional[str] = pydantic.Field(default=None, alias='middleName')
+    phones: typing.Optional[list[str]] = None
+    state: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -6810,41 +6806,39 @@ class VisaClickToPayEnrollRequest(pydantic.BaseModel):
 
 
 class VisaClickToPayGetUserDataResponse(pydantic.BaseModel):
-    data: list["VisaClickToPayUserData"]
+    data: typing.Optional[list['VisaClickToPayUserData']] = None
 
 
 class VisaClickToPayIntent(pydantic.BaseModel):
-    type_: str = pydantic.Field(alias="type")
-    value: str
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
+    value: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class VisaClickToPayPaymentInstrument(pydantic.BaseModel):
-    account_number: str = pydantic.Field(alias="accountNumber")
-    billing_address: "VisaClickToPayBillingAddress" = pydantic.Field(
-        alias="billingAddress"
-    )
-    expiration_date: str = pydantic.Field(alias="expirationDate")
-    name_on_card: str = pydantic.Field(alias="nameOnCard")
-    payment_account_reference: str = pydantic.Field(alias="paymentAccountReference")
-    status: str
-    token_details: dict[str, typing.Any] = pydantic.Field(alias="tokenDetails")
-    type_: str = pydantic.Field(alias="type")
+    account_number: typing.Optional[str] = pydantic.Field(default=None, alias='accountNumber')
+    billing_address: typing.Optional['VisaClickToPayBillingAddress'] = pydantic.Field(default=None, alias='billingAddress')
+    expiration_date: typing.Optional[str] = pydantic.Field(default=None, alias='expirationDate')
+    name_on_card: typing.Optional[str] = pydantic.Field(default=None, alias='nameOnCard')
+    payment_account_reference: typing.Optional[str] = pydantic.Field(default=None, alias='paymentAccountReference')
+    status: typing.Optional[str] = None
+    token_details: typing.Optional[dict[str, typing.Any]] = pydantic.Field(default=None, alias='tokenDetails')
+    type_: typing.Optional[str] = pydantic.Field(default=None, alias='type')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class VisaClickToPayResponse(pydantic.BaseModel):
-    request_trace_id: str = pydantic.Field(alias="requestTraceId")
+    request_trace_id: typing.Optional[str] = pydantic.Field(default=None, alias='requestTraceId')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class VisaClickToPayStatusDetails(pydantic.BaseModel):
-    error_details: list[dict[str, typing.Any]] = pydantic.Field(alias="errorDetails")
-    intent: "VisaClickToPayIntent"
-    status: str
+    error_details: typing.Optional[list[dict[str, typing.Any]]] = pydantic.Field(default=None, alias='errorDetails')
+    intent: typing.Optional['VisaClickToPayIntent'] = None
+    status: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -6854,7 +6848,7 @@ class VisaClickToPayStatusResponse(pydantic.BaseModel):
         default=None, alias="consumerInformation"
     )
     details: typing.Optional[list["VisaClickToPayStatusDetails"]] = None
-    status: str
+    status: typing.Optional[str] = None
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -6883,13 +6877,9 @@ class VisaClickToPayUser(pydantic.BaseModel):
 
 
 class VisaClickToPayUserData(pydantic.BaseModel):
-    consumer_information: "VisaClickToPayConsumerInformation" = pydantic.Field(
-        alias="consumerInformation"
-    )
-    intent: "VisaClickToPayIntent"
-    payment_instruments: list["VisaClickToPayPaymentInstrument"] = pydantic.Field(
-        alias="paymentInstruments"
-    )
+    consumer_information: typing.Optional['VisaClickToPayConsumerInformation'] = pydantic.Field(default=None, alias='consumerInformation')
+    intent: typing.Optional['VisaClickToPayIntent'] = None
+    payment_instruments: typing.Optional[list['VisaClickToPayPaymentInstrument']] = pydantic.Field(default=None, alias='paymentInstruments')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
@@ -6900,12 +6890,12 @@ class WalletProviderCardOnFile(pydantic.BaseModel):
 
 
 class WalletProviderProfile(pydantic.BaseModel):
-    account: "Account"
-    device_score: str
-    pan_source: str
-    reason_code: str
-    recommendation_reasons: list[str]
-    risk_assessment: "RiskAssessment"
+    account: typing.Optional['Account'] = None
+    device_score: typing.Optional[str] = None
+    pan_source: typing.Optional[str] = None
+    reason_code: typing.Optional[str] = None
+    recommendation_reasons: typing.Optional[list[str]] = None
+    risk_assessment: typing.Optional['RiskAssessment'] = None
 
 
 class WebPushProvisioning(pydantic.BaseModel):
@@ -6915,19 +6905,19 @@ class WebPushProvisioning(pydantic.BaseModel):
 
 
 class WebPushProvisioningApplePayJwsHeader(pydantic.BaseModel):
-    kid: str
+    kid: typing.Optional[str] = None
 
 
 class WebPushProvisioningApplePayJwsModel(pydantic.BaseModel):
-    header: "WebPushProvisioningApplePayJwsHeader"
-    payload: str
-    protected: str
-    signature: str
+    header: typing.Optional['WebPushProvisioningApplePayJwsHeader'] = None
+    payload: typing.Optional[str] = None
+    protected: typing.Optional[str] = None
+    signature: typing.Optional[str] = None
 
 
 class WebPushProvisioningApplePayJwtResponse(pydantic.BaseModel):
-    jws: "WebPushProvisioningApplePayJwsModel"
-    state: str
+    jws: typing.Optional['WebPushProvisioningApplePayJwsModel'] = None
+    state: typing.Optional[str] = None
 
 
 class Webhook(pydantic.BaseModel):
@@ -6955,17 +6945,17 @@ class WebhookConfigRequestModel(pydantic.BaseModel):
 
 
 class WebhookConfigResponseModel(pydantic.BaseModel):
-    basic_auth_password: str
-    basic_auth_username: str
+    basic_auth_password: typing.Optional[str] = None
+    basic_auth_username: typing.Optional[str] = None
     custom_header: typing.Optional[dict[str, typing.Any]] = None
     secret: typing.Optional[str] = None
     signature_algorithm: typing.Optional[str] = None
-    url: str
+    url: typing.Optional[str] = None
     use_mtls: typing.Optional[bool] = None
 
 
 class WebhookPingModel(pydantic.BaseModel):
-    pings: list["EchoPingRequest"]
+    pings: typing.Optional[list['EchoPingRequest']] = None
 
 
 class WebhookRequestModel(pydantic.BaseModel):
@@ -6978,11 +6968,11 @@ class WebhookRequestModel(pydantic.BaseModel):
 
 class WebhookResponseModel(pydantic.BaseModel):
     active: typing.Optional[bool] = None
-    config: "WebhookConfigResponseModel"
+    config: typing.Optional['WebhookConfigResponseModel'] = None
     created_time: typing.Optional[str] = None
-    events: list[str]
+    events: typing.Optional[list[str]] = None
     last_modified_time: typing.Optional[str] = None
-    name: str
+    name: typing.Optional[str] = None
     token: typing.Optional[str] = None
 
 
@@ -6997,12 +6987,12 @@ class WithdrawalRequestModel(pydantic.BaseModel):
 
 
 class XpayPushTokenizeRequestData(pydantic.BaseModel):
-    card_type: str
-    display_name: str
-    extra_provision_payload: str
-    last_digits: str
-    network: str
-    token_service_provider: str
+    card_type: typing.Optional[str] = None
+    display_name: typing.Optional[str] = None
+    extra_provision_payload: typing.Optional[str] = None
+    last_digits: typing.Optional[str] = None
+    network: typing.Optional[str] = None
+    token_service_provider: typing.Optional[str] = None
 
 
 class CreateCardForAccountApplicationJson(pydantic.BaseModel):
@@ -7013,17 +7003,17 @@ ListStatementLedgerEntries200Response = list[LedgerEntry]
 
 
 class DeleteAdditionalAliasByIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class CreateAliasHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class GetAliasIdByValue200Response(pydantic.BaseModel):
-    id: str
+    id: typing.Optional[str] = None
 
 
 class GetAliasIdByValueApplicationJson(pydantic.BaseModel):
@@ -7033,59 +7023,59 @@ class GetAliasIdByValueApplicationJson(pydantic.BaseModel):
 
 
 class GetAliasIdByValueHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class GetAliasByExternalIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 InquireAliasAvailability200Response = list[AdsAliasInquiryResponse]
 
 
 class InquireAliasAvailabilityHeaders(pydantic.BaseModel):
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 ResolveAlias200Response = list[AdsAliasResolveResponse]
 
 
 class ResolveAliasHeaders(pydantic.BaseModel):
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class GetAliasByIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class UpdateAliasByIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class DeleteAliasByIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class CreateAdditionalAliasesHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class GetCardsByAliasHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class CreateCardByAliasHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class UpdateAliasStatusApplicationJson(pydantic.BaseModel):
@@ -7093,124 +7083,110 @@ class UpdateAliasStatusApplicationJson(pydantic.BaseModel):
 
 
 class UpdateAliasStatusHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class GetCardByCardTokenHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class UpdatePaymentCredentialHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class DeletePaymentCredentialHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class CreateReport200Response(pydantic.BaseModel):
-    report_id: str = pydantic.Field(alias="reportId")
+    report_id: typing.Optional[str] = pydantic.Field(default=None, alias='reportId')
 
     model_config = pydantic.ConfigDict(populate_by_name=True)
 
 
 class CreateReportHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class GetReportByIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 GetFileByReportAndFileId200Response = list[AdsReportFileResponse]
 
 
 class GetFileByReportAndFileIdHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    participant_id: str = pydantic.Field(serialization_alias="participant-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    participant_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='participant-id')
 
 
 class GetClicktopayMastercardCheckeligibilityHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class PostClicktopayMastercardEnrollHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class GetClicktopayMastercardStatusTokenHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class UpdateCardInfoHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class DeleteCardInfoHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class EnrollCardholderHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class EnrollCardHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class GetUserDataHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class GetStatusHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class UpdateCardHolderInfoHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
-    external_consumer_id_owner_bid: str = pydantic.Field(
-        serialization_alias="external-consumer-id-owner-bid"
-    )
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
+    external_consumer_id_owner_bid: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='external-consumer-id-owner-bid')
 
 
 class DeleteCardHolderInfoHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class GenerateApplePayWPPJWTHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class SendOPCDataToGooglePayHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 class GetWPPParametersHeaders(pydantic.BaseModel):
-    req_sys_id: str = pydantic.Field(serialization_alias="req-sys-id")
+    req_sys_id: typing.Optional[str] = pydantic.Field(default=None, serialization_alias='req-sys-id')
 
 
 def get_subclasses_from_same_file() -> list[typing.Type[pydantic.BaseModel]]:

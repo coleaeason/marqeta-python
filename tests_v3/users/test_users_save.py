@@ -11,7 +11,6 @@ import pytest
 from tests_v3.conftest import APIError
 from tests_v3.users.test_users_create import make_user_response
 
-
 SAVED_USER_ATTRIBUTES = [
     "token",
     "active",

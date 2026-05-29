@@ -25,7 +25,10 @@ def test_addresses_save_user(api, client):
     """Updates the funding source address for a user."""
 
     token = "addr_user"
-    api.queue(f"/fundingsources/addresses/{token}", address_body(token=token, **address_update()))
+    api.queue(
+        f"/fundingsources/addresses/{token}",
+        address_body(token=token, **address_update()),
+    )
 
     updated = client.put_fundingsources_addresses_fundingsourceaddresstoken(
         funding_source_address_token=token, data=address_update()
@@ -38,7 +41,10 @@ def test_addresses_save_business(api, client):
     """Updates the funding source address for a business."""
 
     token = "addr_business"
-    api.queue(f"/fundingsources/addresses/{token}", address_body(token=token, **address_update()))
+    api.queue(
+        f"/fundingsources/addresses/{token}",
+        address_body(token=token, **address_update()),
+    )
 
     updated = client.put_fundingsources_addresses_fundingsourceaddresstoken(
         funding_source_address_token=token, data=address_update()

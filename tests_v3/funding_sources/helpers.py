@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-
 # --- ACH --------------------------------------------------------------------
 
 ACH_EXPECTED_ATTRIBUTES = [
@@ -154,6 +153,7 @@ def payment_card_body(**overrides):
 
 # --- Program funding sources ------------------------------------------------
 
+
 def verify_program_funding_source_response(response, verify):
     for attribute in ["token", "name", "account", "created_time", "last_modified_time"]:
         assert getattr(response, attribute, None) is not None, (
@@ -181,6 +181,7 @@ def program_body(**overrides):
 
 
 # --- Program gateway funding sources ---------------------------------------
+
 
 def verify_gateway_response(response, verify):
     for attribute in ["token", "name", "url", "created_time", "last_modified_time"]:
@@ -225,6 +226,7 @@ def gateway_request():
 
 
 # --- Funding account list ---------------------------------------------------
+
 
 def verify_funding_account_response(response, verify):
     for attribute, expected in verify.items():

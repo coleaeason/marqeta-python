@@ -13,7 +13,9 @@ from tests_v3.funding_sources.helpers import (
 
 
 def _create_program(api, client, name="qe_program"):
-    api.queue("/fundingsources/program", program_body(token="p1", name=name), status_code=201)
+    api.queue(
+        "/fundingsources/program", program_body(token="p1", name=name), status_code=201
+    )
     return client.post_fundingsources_program(data={"name": name})
 
 

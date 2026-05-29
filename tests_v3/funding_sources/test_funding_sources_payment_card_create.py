@@ -11,7 +11,6 @@ from tests_v3.funding_sources.helpers import (
     verify_payment_card_response,
 )
 
-
 PAYMENT_CARD_REQUEST = {
     "account_number": "4112344112344113",
     "cvv_number": "123",

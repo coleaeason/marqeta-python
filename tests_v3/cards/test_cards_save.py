@@ -5,8 +5,8 @@ Tests the ``put_cards_token`` endpoint.
 
 import pytest
 
-from tests_v3.conftest import APIError
 from tests_v3.cards.helpers import card_body
+from tests_v3.conftest import APIError
 
 
 def _create_card(api, client):
@@ -28,8 +28,12 @@ def test_cards_save_metadata(api, client):
 
     updated_card = client.put_cards_token(token=card.token, data=card_update_request)
 
-    assert updated_card.metadata is not None, "Metadata section not found in updated card"
-    assert updated_card.metadata.get("prop1") is not None, "prop1 not found in the metadata"
+    assert updated_card.metadata is not None, (
+        "Metadata section not found in updated card"
+    )
+    assert updated_card.metadata.get("prop1") is not None, (
+        "prop1 not found in the metadata"
+    )
     assert updated_card.metadata["prop1"] == card_update_request["metadata"]["prop1"], (
         "Updated card metadata does not match expected value"
     )

@@ -5,9 +5,8 @@ Tests the ``post_cards_getbypan`` endpoint, which returns a ``PanResponse``.
 
 import pytest
 
-from tests_v3.conftest import APIError
 from tests_v3.cards.helpers import card_body
-
+from tests_v3.conftest import APIError
 
 PAN_EXPECTED_ATTRIBUTES = [
     "created_time",

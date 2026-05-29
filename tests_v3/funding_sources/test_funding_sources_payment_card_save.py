@@ -11,7 +11,6 @@ from tests_v3.funding_sources.helpers import (
     verify_payment_card_response,
 )
 
-
 UPDATE_REQUEST = {"exp_date": "0424"}
 
 

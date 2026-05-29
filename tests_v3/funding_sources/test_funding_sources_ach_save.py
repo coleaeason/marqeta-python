@@ -36,9 +36,7 @@ def test_ach_save_success(api, client):
         funding_source_token=token, data=ach_verification
     )
 
-    verify_ach_response(
-        result, {"verification_status": "ACH_VERIFIED", "active": True}
-    )
+    verify_ach_response(result, {"verification_status": "ACH_VERIFIED", "active": True})
 
 
 def test_ach_save_fail(api, client):

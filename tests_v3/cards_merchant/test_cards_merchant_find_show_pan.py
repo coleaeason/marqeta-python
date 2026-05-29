@@ -9,8 +9,8 @@ import re
 import pytest
 
 from src.marqeta import schemas
-from tests_v3.conftest import APIError
 from tests_v3.cards.helpers import card_body
+from tests_v3.conftest import APIError
 
 
 def find_for_merchant_show_pan(client, merchant_token):
