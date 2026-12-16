@@ -8,7 +8,7 @@ import re
 
 import pytest
 
-from src.marqeta import schemas
+from marqeta import schemas
 from tests_v3.cards.helpers import card_body
 from tests_v3.conftest import APIError
 

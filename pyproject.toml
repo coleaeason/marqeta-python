@@ -15,10 +15,10 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-# tests_v3/ holds the ported tests that target the new src/marqeta client.
-# The repo root is added to sys.path so `from src.marqeta import ...` resolves.
 testpaths = ["tests_v3"]
-pythonpath = ["."]
+# Keep pytest from putting the legacy marqeta/ checkout ahead of src/.
+addopts = "--import-mode=importlib"
+pythonpath = ["src", "."]
 filterwarnings = [
     # The generated schemas declare a couple of fields ("validate") that shadow
     # pydantic BaseModel attributes. These are harmless for the tests.

@@ -3,7 +3,8 @@ from __future__ import annotations
 import typing
 
 from clientele import api as clientele_api
-from src.marqeta import config, schemas
+
+from . import config, schemas
 
 client = clientele_api.APIClient(config=config.Config())
 
