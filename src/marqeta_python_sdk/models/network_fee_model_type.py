@@ -1,0 +1,15 @@
+from enum import Enum
+
+
+class NetworkFeeModelType(str, Enum):
+    ACQUIRER_FEE = "ACQUIRER_FEE"
+    CROSS_BORDER_ISSUER_FEE = "CROSS_BORDER_ISSUER_FEE"
+    CUR_CONV_CARDHOLDER_FEE = "CUR_CONV_CARDHOLDER_FEE"
+    CUR_CONV_ISSUER_FEE = "CUR_CONV_ISSUER_FEE"
+    INTERCHANGE_FEE = "INTERCHANGE_FEE"
+    ISSUER_FEE = "ISSUER_FEE"
+    PINDEBIT_ASSOC_FEE = "PINDEBIT_ASSOC_FEE"
+    SWITCH_FEE = "SWITCH_FEE"
+
+    def __str__(self) -> str:
+        return str(self.value)

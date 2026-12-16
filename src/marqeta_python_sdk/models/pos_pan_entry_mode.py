@@ -1,0 +1,23 @@
+from enum import Enum
+
+
+class PosPanEntryMode(str, Enum):
+    BAR_CODE = "BAR_CODE"
+    CARD_ON_FILE = "CARD_ON_FILE"
+    CHIP = "CHIP"
+    CHIP_CONTACTLESS = "CHIP_CONTACTLESS"
+    CHIP_FALLBACK = "CHIP_FALLBACK"
+    CREDENTIALS_ON_FILE = "CREDENTIALS_ON_FILE"
+    KEYED_CARD_PCSC = "KEYED_CARD_PCSC"
+    KEY_ENTERED = "KEY_ENTERED"
+    MAG_STRIPE = "MAG_STRIPE"
+    MAG_STRIPE_CONTACTLESS = "MAG_STRIPE_CONTACTLESS"
+    MAG_STRIPE_READ_KEYED_PCSC = "MAG_STRIPE_READ_KEYED_PCSC"
+    MANUAL = "MANUAL"
+    MICR = "MICR"
+    OCR = "OCR"
+    OTHER = "OTHER"
+    UNKNOWN = "UNKNOWN"
+
+    def __str__(self) -> str:
+        return str(self.value)

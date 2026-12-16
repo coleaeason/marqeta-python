@@ -1,0 +1,18 @@
+from enum import Enum
+
+
+class ChargebackUpdateRequestStatus(str, Enum):
+    ARBITRATION = "ARBITRATION"
+    CASE_LOST = "CASE_LOST"
+    CASE_WON = "CASE_WON"
+    INITIATED = "INITIATED"
+    NETWORK_REJECTED = "NETWORK_REJECTED"
+    PREARBITRATION = "PREARBITRATION"
+    PRE_INITIATED = "PRE_INITIATED"
+    REPRESENTMENT = "REPRESENTMENT"
+    WITHDRAWN = "WITHDRAWN"
+    WRITTEN_OFF_ISSUER = "WRITTEN_OFF_ISSUER"
+    WRITTEN_OFF_PROGRAM = "WRITTEN_OFF_PROGRAM"
+
+    def __str__(self) -> str:
+        return str(self.value)

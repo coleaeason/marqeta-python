@@ -1,0 +1,102 @@
+[project]
+name = "marqeta-python"
+version = "1.0.0"
+dependencies = [
+    "clientele",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9.1",
+    "pytest>=9.0.3",
+    "pytest-mock>=3.12.0",
+    "ty>=0.0.29",
+    "pytest-cov>=7.1.0",
+    "openapi-python-client==0.29.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests_v3"]
+# Keep pytest from putting the legacy marqeta/ checkout ahead of src/.
+addopts = "--import-mode=importlib"
+pythonpath = ["src", "."]
+filterwarnings = [
+    # The generated schemas declare a couple of fields ("validate") that shadow
+    # pydantic BaseModel attributes. These are harmless for the tests.
+    "ignore::UserWarning",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "marqeta"
+
+[[tool.uv.index]]
+name = "main"
+url = "https://api.pyx.dev/simple/pypi"
+publish-url = "https://api.pyx.dev/v1/upload/expensify/main"
+
+# Only pull specified packages from the private index.
+explicit = true
+
+[tool.ruff]
+# Same as Black.
+line-length = 88
+indent-width = 4
+
+target-version = "py313"
+
+[tool.ruff.lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
+# Unlike Flake8, Ruff doesn't enable pycodestyle warnings (`W`) or
+# McCabe complexity (`C901`) by default.
+select = [
+    "F",
+    "E",
+    "Q",
+    "I",
+    "RUF",
+    "FIX",
+    "TRY002",
+    "BLE001",
+    "RET505",
+    "SLF001",
+    "D1",
+    "ARG",
+    "PTH"
+]
+
+ignore = [
+    # Don't lint for line length, leave it for the formatter.
+    "E501",
+    "ARG001",
+]
+[tool.ruff.format]
+# Like Black, use double quotes for strings.
+quote-style = "double"
+
+# Like Black, indent with spaces, rather than tabs.
+indent-style = "space"
+
+# Like Black, respect magic trailing commas.
+skip-magic-trailing-comma = false
+
+# Like Black, automatically detect the appropriate line ending.
+line-ending = "auto"
+
+# Enable auto-formatting of code examples in docstrings. Markdown,
+# reStructuredText code/literal blocks and doctests are all supported.
+#
+# This is currently disabled by default, but it is planned for this
+# to be opt-out in the future.
+docstring-code-format = false
+
+# 4. Ignore `E402` (import violations) in all `__init__.py` files, and in selected subdirectories.
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["SLF001"]
+# tests_v3 are the ported tests for the new client. They access the client's
+# internal config (SLF001) to install the fake backend and use undocumented
+# helper functions (D103) which do not need docstrings.
+"tests_v3/**" = ["SLF001", "D100", "D103", "D104", "D107"]

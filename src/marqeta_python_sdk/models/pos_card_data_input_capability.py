@@ -1,0 +1,21 @@
+from enum import Enum
+
+
+class PosCardDataInputCapability(str, Enum):
+    BAR_CODE = "BAR_CODE"
+    CHIP = "CHIP"
+    CHIP_CONTACTLESS = "CHIP_CONTACTLESS"
+    CHIP_MAG_STRIPE = "CHIP_MAG_STRIPE"
+    CHIP_MAG_STRIPE_KEY_ENTRY = "CHIP_MAG_STRIPE_KEY_ENTRY"
+    CREDENTIALS_ON_FILE = "CREDENTIALS_ON_FILE"
+    KEY_ENTRY = "KEY_ENTRY"
+    MAG_STRIPE = "MAG_STRIPE"
+    MAG_STRIPE_CONTACTLESS = "MAG_STRIPE_CONTACTLESS"
+    MAG_STRIPE_KEY_ENTRY = "MAG_STRIPE_KEY_ENTRY"
+    MICR = "MICR"
+    NO_TERMINAL = "NO_TERMINAL"
+    OCR = "OCR"
+    UNKNOWN = "UNKNOWN"
+
+    def __str__(self) -> str:
+        return str(self.value)

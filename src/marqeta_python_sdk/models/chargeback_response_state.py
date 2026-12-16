@@ -1,0 +1,17 @@
+from enum import Enum
+
+
+class ChargebackResponseState(str, Enum):
+    ARBITRATION = "ARBITRATION"
+    CASE_LOST = "CASE_LOST"
+    CASE_WON = "CASE_WON"
+    INITIATED = "INITIATED"
+    NETWORK_REJECTED = "NETWORK_REJECTED"
+    PREARBITRATION = "PREARBITRATION"
+    REPRESENTMENT = "REPRESENTMENT"
+    RETRIEVAL_REQUEST = "RETRIEVAL_REQUEST"
+    RETRIEVAL_RESPONSE = "RETRIEVAL_RESPONSE"
+    WITHDRAWN = "WITHDRAWN"
+
+    def __str__(self) -> str:
+        return str(self.value)
