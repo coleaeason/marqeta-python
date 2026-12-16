@@ -1,0 +1,10 @@
+from enum import Enum
+
+
+class BankTransferResponseModelChannel(str, Enum):
+    ADMIN = "ADMIN"
+    API = "API"
+    SYSTEM = "SYSTEM"
+
+    def __str__(self) -> str:
+        return str(self.value)

@@ -1,0 +1,17 @@
+from enum import Enum
+
+
+class PosCardholderAuthenticationMethod(str, Enum):
+    BIOGRAPHIC = "BIOGRAPHIC"
+    BIOMETRIC = "BIOMETRIC"
+    ELECTRONIC_SIGNATURE = "ELECTRONIC_SIGNATURE"
+    ELECTRONIC_TICKET_ENVIRONMENT = "ELECTRONIC_TICKET_ENVIRONMENT"
+    ID_VERIFIED = "ID_VERIFIED"
+    MANUAL_SIGNATURE = "MANUAL_SIGNATURE"
+    NON_AUTHENTICATED = "NON_AUTHENTICATED"
+    PIN = "PIN"
+    SIGNATURE = "SIGNATURE"
+    UNSPECIFIED = "UNSPECIFIED"
+
+    def __str__(self) -> str:
+        return str(self.value)

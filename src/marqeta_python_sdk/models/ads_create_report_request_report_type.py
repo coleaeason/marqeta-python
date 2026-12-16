@@ -1,0 +1,12 @@
+from enum import Enum
+
+
+class AdsCreateReportRequestReportType(str, Enum):
+    DIRECTORY_ACTIVITY = "DIRECTORY_ACTIVITY"
+    DIRECTORY_STATUS = "DIRECTORY_STATUS"
+    PAYMENT_CREDENTIAL_DETAILS = "PAYMENT_CREDENTIAL_DETAILS"
+    PLATFORM_REQUESTS = "PLATFORM_REQUESTS"
+    RESOLUTION_RECONCILIATION = "RESOLUTION_RECONCILIATION"
+
+    def __str__(self) -> str:
+        return str(self.value)

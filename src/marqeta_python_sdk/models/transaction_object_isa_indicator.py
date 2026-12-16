@@ -1,0 +1,13 @@
+from enum import Enum
+
+
+class TransactionObjectIsaIndicator(str, Enum):
+    MULTI_CURRENCY = "MULTI_CURRENCY"
+    MULTI_CURRENCY_NON_US_COUNTRIES = "MULTI_CURRENCY_NON_US_COUNTRIES"
+    NO_CHARGE_ASSESSED = "NO_CHARGE_ASSESSED"
+    REBATE_CANCELLED = "REBATE_CANCELLED"
+    SINGLE_CURRENCY = "SINGLE_CURRENCY"
+    SINGLE_CURRENCY_PAID_BY_ISSUER = "SINGLE_CURRENCY_PAID_BY_ISSUER"
+
+    def __str__(self) -> str:
+        return str(self.value)
